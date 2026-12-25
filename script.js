@@ -2,15 +2,25 @@
    Neverland by Malva — Interactive Gallery, Museum Archive & Atelier Logic
    ========================================================================== */
 
+function escapeXml(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
 function makePlaceholder(title, subtitle, bg = "#F5ECE0", accent = "#6E1423", text = "#28060D") {
+    const safeTitle = escapeXml(title);
+    const safeSub = escapeXml(subtitle.toUpperCase());
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
         <rect width="600" height="750" fill="${bg}"/>
         <rect x="24" y="24" width="552" height="702" fill="none" stroke="#C8A252" stroke-width="1.5" stroke-opacity="0.7"/>
         <rect x="34" y="34" width="532" height="682" fill="none" stroke="#C8A252" stroke-width="0.7" stroke-opacity="0.4"/>
         <circle cx="300" cy="270" r="78" fill="none" stroke="${accent}" stroke-width="1.4" stroke-opacity="0.65"/>
         <path d="M225 460 C225 380 375 380 375 460" fill="none" stroke="${accent}" stroke-width="1.4" stroke-opacity="0.65"/>
-        <text x="300" y="555" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="${text}">${title}</text>
-        <text x="300" y="592" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="${accent}">${subtitle.toUpperCase()}</text>
+        <text x="300" y="555" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="${text}">${safeTitle}</text>
+        <text x="300" y="592" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="${accent}">${safeSub}</text>
     </svg>`;
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
@@ -622,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.02, rootMargin: "0px 0px -20px 0px" });
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
