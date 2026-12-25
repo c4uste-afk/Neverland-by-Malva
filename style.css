@@ -1,161 +1,1061 @@
-/* Basic styles for the doll website */
-body {
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    color: #333;
-    line-height: 1.6;
+/* Neverland by Malva - Elegant Collectible Dolls Website */
+/* Visual Identity: Light base with burgundy accents, gold lines, antique typography */
+/* Theme: Royal Theatre + Romantic Atelier combination */
+
+/* CSS Variables - Color Palette */
+:root {
+    --bg-light: #f9f0e8;      /* Light base background */
+    --bg-white: #ffffff;      /* White backgrounds */
+    --burgundy-dark: #2D004B; /* Dark burgundy for theatrical blocks */
+    --burgundy-medium: #8B0000; /* Main burgundy accent */
+    --burgundy-light: #C71585; /* Light burgundy */
+    --gold: #D4AF37;          /* Gold accent lines */
+    --gold-light: #E8C565;    /* Light gold */
+    --cream: #FFF5E1;         /* Cream for romance theme */
+    --text-dark: #333333;     /* Primary text */
+    --text-mild: #555555;     /* Secondary text */
+    --text-gold: #D4AF37;     /* Gold text */
+    --white: #ffffff;
+    --status-available: #4CAF50;
+    --status-sold: #999999;
 }
 
+/* Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif; /* Antique typography */
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--burgundy-dark);
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+h3 { font-size: 1.5rem; }
+p { margin-bottom: 1rem; }
+
+a { color: var(--burgundy-medium); text-decoration: none; }
+a:hover { color: var(--gold); }
+
+/* ========================
+   LANGUAGE SWITCH
+   ======================== */
+.lang-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+}
+
+.lang-switch a {
+    padding: 8px 16px;
+    background: var(--burgundy-medium);
+    color: var(--white);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-family: 'Georgia', serif;
+    font-weight: normal;
+    transition: background 0.3s;
+}
+
+.lang-switch a:hover { background: var(--gold); color: var(--burgundy-medium); }
+.lang-switch a.lang-active { background: var(--gold); color: var(--burgundy-medium); }
+
+/* ========================
+   HEADER
+   ======================== */
 header {
-    background: #f8f8f8;
-    padding: 1rem 2rem;
     position: fixed;
     width: 100%;
     top: 0;
     z-index: 100;
+    background: rgba(249, 240, 232, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    border-bottom: 1px solid rgba(45, 0, 75, 0.1);
 }
 
-header nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+header .logo {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    font-weight: normal;
+    color: var(--burgundy-dark);
+    letter-spacing: 2px;
+    margin-right: auto;
+}
+
+header nav {
     display: flex;
-    gap: 1rem;
+    gap: 2rem;
 }
 
-header nav ul li a {
-    color: #555;
-    text-decoration: none;
-    font-weight: 500;
+header nav a {
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    color: var(--text-mild);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
 }
 
-header nav ul li a:hover {
-    color: #d72323;
+header nav a:hover { color: var(--burgundy-medium); }
+
+.collectors-circle {
+    margin-left: 2rem;
 }
 
-.hero {
-    height: 100vh;
-    background: url('https://images.unsplash.com/photo-1509395176874-a1884bb0ec4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #fff;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-}
-
-.hero p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-}
-
-.btn {
+.collectors-circle a {
     display: inline-block;
-    background: #d72323;
-    color: #fff;
-    padding: 0.8rem 1.5rem;
-    text-decoration: none;
-    border-radius: 4px;
-    font-weight: 600;
-    transition: background 0.3s;
+    padding: 6px 12px;
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
 }
 
-.btn:hover {
-    background: #b51b1b;
+/* ========================
+   MAIN SCREEN / FIRST VISITOR JOURNEY
+   ======================== */
+.main-screen {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-composition {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-light);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.main-composition::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        rgba(45, 0, 75, 0.3),
+        rgba(139, 0, 0, 0.1)
+    );
+    pointer-events: none;
+}
+
+.composition-text {
+    text-align: center;
+    color: var(--burgundy-dark);
+    max-width: 800px;
+}
+
+.composition-text h1 {
+    font-size: 4rem;
+    font-family: 'Georgia', serif;
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.composition-text p {
+    font-size: 1.3rem;
+    color: var(--text-mild);
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.btn-main {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--burgundy-medium);
+    color: var(--white);
+    font-family: 'Georgia', serif;
+    font-size: 1.1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-main:hover {
+    background: var(--gold);
+    color: var(--burgundy-medium);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
-    background: transparent;
-    border: 2px solid #d72323;
-    color: #d72323;
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 2px solid var(--burgundy-medium);
+    color: var(--burgundy-medium);
+    font-family: 'Georgia', serif;
+    font-size: 1.1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
 }
 
-.about, .gallery, .availability, .contact {
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+.btn-secondary:hover {
+    background: var(--burgundy-medium);
+    color: var(--white);
 }
 
-.about h2, .gallery h2, .availability h2, .contact h2 {
-    color: #d72323;
-    margin-top: 0;
-}
-
-.grid {
+/* Main Layout - 4 columns */
+.main-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
 }
 
-.grid > div {
-    border: 1px solid #eee;
+.main-layout .layout-column {
+    background: var(--white);
+    padding: 1.5rem;
     border-radius: 8px;
-    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(45, 0, 75, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.main-layout .layout-column:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(45, 0, 75, 0.1);
+}
+
+.main-layout h2 {
+    color: var(--burgundy-medium);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.main-layout p {
+    color: var(--text-mild);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ========================
+   AVAILABLE ART DOLLS SECTION
+   ======================== */
+.available-section {
+    padding: 6rem 5%;
+    background: var(--white);
+}
+
+.section-header {
     text-align: center;
+    margin-bottom: 4rem;
 }
 
-.grid img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    margin-bottom: 0.5rem;
+.section-header h2 {
+    font-size: 2.5rem;
+    color: var(--burgundy-dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(139, 0, 0, 0.1);
 }
 
-.status {
-    color: #4caf50;
-    font-weight: bold;
-}
-
-.contact form {
-    max-width: 500px;
+.section-header p {
+    color: var(--text-mild);
+    font-size: 1.1rem;
+    max-width: 600px;
     margin: 0 auto;
 }
 
-.contact form input,
-.contact form textarea {
+.available-section .dolls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.doll-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(45, 0, 75, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.doll-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(45, 0, 75, 0.15);
+}
+
+.doll-image {
+    height: 350px;
+    background: var(--bg-light);
+    overflow: hidden;
+    position: relative;
+}
+
+.doll-image img {
     width: 100%;
-    padding: 0.5rem;
-    margin-bottom: 1rem;
-    border: 1px solid #ccc;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.doll-card:hover .doll-image img {
+    transform: scale(1.05);
+}
+
+.collection-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 10;
+}
+
+.doll-info {
+    padding: 1.5rem;
+}
+
+.doll-info .collection {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-mild);
+    margin-bottom: 0.5rem;
+}
+
+.doll-info .price {
+    font-size: 1.5rem;
+    color: var(--burgundy-medium);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.doll-info .status {
+    display: inline-block;
+    padding: 4px 8px;
+    background: var(--status-available);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: bold;
     border-radius: 4px;
+    text-transform: uppercase;
+    margin-left: 1rem;
 }
 
-.contact form button {
-    width: 100%;
-    padding: 0.8rem;
-    background: #d72323;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
+.doll-info .status.sold {
+    background: var(--status-sold);
 }
 
-.contact form button:hover {
-    background: #b51b1b;
+/* ========================
+   COLLECTIONS SECTION
+   ======================== */
+.collections-section {
+    padding: 6rem 5%;
+    background: var(--bg-light);
 }
 
-footer {
-    background: #f8f8f8;
-    padding: 1.5rem 2rem;
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.collection-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
     text-align: center;
+    transition: transform 0.3s;
+}
+
+.collection-card:hover {
+    transform: translateY(-5px);
+}
+
+.collection-cover {
+    height: 250px;
+    background: var(--burgundy-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.collection-cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(139, 0, 0, 0.8),
+        rgba(45, 0, 75, 0.8)
+    );
+}
+
+.collection-name {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    color: var(--white);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Georgia', serif;
+}
+
+.collection-link {
+    display: block;
+    padding: 1rem;
+    color: var(--burgundy-medium);
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-top: 1px solid #eee;
+    transition: background 0.3s;
+}
+
+.collection-link:hover { background: var(--gold); color: var(--white); }
+
+/* ========================
+   MEMORY COLLECTION SECTION
+   ======================== */
+.memory-section {
+    padding: 6rem 5%;
+    background: var(--white);
+}
+
+.memory-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.memory-title {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.memory-title h2 {
+    color: var(--burgundy-medium);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.memory-title p {
+    color: var(--text-mild);
+    font-style: italic;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(139, 0, 0, 0.1);
+}
+
+.memory-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.memory-card h3 {
+    color: var(--burgundy-medium);
+    margin-bottom: 0.5rem;
+}
+
+.memory-card p {
+    color: var(--text-mild);
+    margin-bottom: 1.5rem;
+}
+
+.memory-link {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--burgundy-medium);
+    color: var(--white);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.3s;
+}
+
+.memory-link:hover { background: var(--gold); color: var(--burgundy-medium); }
+
+/* ========================
+   COLLECTION DETAIL PAGES
+   ======================== */
+.collection-detail {
+    padding: 6rem 5%;
+    background: var(--white);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.collection-back {
+    margin-bottom: 2rem;
+}
+
+.collection-back a {
+    color: var(--text-mild);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.collection-back a:hover { color: var(--burgundy-medium); }
+
+.collection-detail h2 {
+    color: var(--burgundy-dark);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+}
+
+.collection-detail p {
+    color: var(--text-mild);
+    margin-bottom: 1.5rem;
+}
+
+.collection-dolls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.doll-card-small {
+    background: var(--bg-light);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid rgba(139, 0, 0, 0.05);
+}
+
+.doll-card-small img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+}
+
+.doll-details {
+    padding: 0.5rem 0;
+}
+
+.doll-details h3 {
+    color: var(--burgundy-medium);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.doll-details p {
+    font-size: 0.8rem;
+    color: var(--text-mild);
+    margin-bottom: 0.25rem;
+}
+
+/* ========================
+   CUSTOM ORDERS SECTION
+   ======================== */
+.custom-orders-section {
+    padding: 6rem 5%;
+    background: var(--bg-light);
+}
+
+.custom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.custom-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(139, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(45, 0, 75, 0.08);
+}
+
+.custom-card h3 {
+    color: var(--burgundy-medium);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.custom-card p {
+    color: var(--text-mild);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.btn-custom {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--burgundy-medium);
+    color: var(--white);
+    border-radius: 0;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 1rem;
+    transition: background 0.3s;
+}
+
+.btn-custom:hover { background: var(--gold); color: var(--burgundy-medium); border: 2px solid var(--gold); }
+
+/* ========================
+   THE ARTIST SECTION
+   ======================== */
+.artist-section {
+    padding: 6rem 5%;
+    background: var(--white);
+}
+
+.artist-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.artist-image .artist-placeholder {
+    background: var(--bg-light);
+    padding: 4rem;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.artist-image .artist-placeholder h3 {
+    color: var(--burgundy-medium);
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+.artist-text {
+    text-align: left;
+}
+
+.artist-text h2 {
+    color: var(--burgundy-dark);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Georgia', serif;
+}
+
+.artist-text p {
+    color: var(--text-mild);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.btn-view-video {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1rem;
+    transition: background 0.3s;
+}
+
+.btn-view-video:hover { background: var(--burgundy-medium); color: var(--white); }
+
+/* ========================
+   ARCHIVE SECTION
+   ======================== */
+.archive-section {
+    padding: 6rem 5%;
+    background: var(--bg-light);
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.archive-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(45, 0, 75, 0.08);
+    transition: transform 0.3s;
+}
+
+.archive-card:hover { transform: translateY(-5px); }
+
+.archive-card h3 {
+    color: var(--burgundy-medium);
+    font-size: 1.2rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.archive-card p {
+    padding: 0 1rem 1rem;
+    color: var(--text-mild);
+    font-size: 0.9rem;
+}
+
+.archive-card .status {
+    display: block;
+    padding: 0 1rem 1rem;
+    color: var(--status-sold);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.explore-archive {
+    display: inline-block;
+    margin: 3rem auto;
+    padding: 1rem 2rem;
+    background: var(--burgundy-medium);
+    color: var(--white);
+    border-radius: 0;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    max-width: 200px;
+}
+
+.explore-archive:hover { background: var(--gold); color: var(--burgundy-medium); }
+
+/* ========================
+   FOOTER
+   ======================== */
+footer {
+    background: var(--burgundy-dark);
+    color: var(--white);
+    padding: 5rem 5% 2rem;
+    margin-top: 4rem;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col.about h3 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-col.about p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.footer-col h3 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-col a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold); }
+
+.footer-col.contact p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
     margin-top: 2rem;
 }
 
 .social-links a {
-    margin: 0 0.5rem;
-    color: #555;
-    text-decoration: none;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    transition: background 0.3s, color 0.3s;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-    .hero h1 { font-size: 2rem; }
-    .grid { grid-template-columns: 1fr; }
+.social-links a:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+}
+
+/* ========================
+   RESPONSIVE DESIGN
+   ======================== */
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .main-layout .layout-column {
+        flex: 1;
+    }
+    
+    .artist-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .main-screen {
+        min-height: auto;
+    }
+    
+    .main-composition {
+        height: 60vh;
+    }
+    
+    .composition-text h1 {
+        font-size: 2.5rem;
+    }
+    
+    .composition-text p {
+        font-size: 1rem;
+    }
+    
+    .btn-main, .btn-secondary {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 1rem 3%;
+    }
+    
+    header .logo {
+        font-size: 1.5rem;
+    }
+    
+    header nav {
+        display: none;
+    }
+    
+    .lang-switch {
+        display: none;
+    }
+    
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-layout .layout-column {
+        flex: 1;
+    }
+    
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .dolls-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .collections-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .custom-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .lang-switch a {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+    
+    .collectors-circle {
+        display: none;
+    }
+    
+    .main-composition {
+        height: 40vh;
+        padding: 1rem;
+    }
+    
+    .composition-text h1 {
+        font-size: 2rem;
+    }
+    
+    .composition-text p {
+        font-size: 0.9rem;
+    }
+    
+    .btn-main, .btn-secondary {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .main-layout {
+        padding: 1rem;
+    }
+    
+    .main-layout h2 {
+        font-size: 1.1rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .collection-name {
+        font-size: 1rem;
+    }
+    
+    .doll-info .price {
+        font-size: 1.2rem;
+    }
+    
+    .artist-text h2 {
+        font-size: 2rem;
+    }
+    
+    .archive-card h3 {
+        font-size: 1rem;
+    }
+}
+
+/* ========================
+   HOVER EFFECTS FOR GOLD LINES
+   ======================== */
+.collection-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 1px solid var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.collection-card:hover::after {
+    opacity: 0.3;
 }

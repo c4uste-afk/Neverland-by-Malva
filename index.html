@@ -3,71 +3,351 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Handmade Collector Dolls - [Maker Name]</title>
+    <title>Neverland by Malva - Collectible Art Dolls</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- Language Switch -->
+    <div class="lang-switch">
+        <a href="#" class="lang-active">EN</a>
+        <a href="#" class="lang-link">FR</a>
+        <a href="#" class="lang-link">UA</a>
+    </div>
+
+    <!-- Header -->
     <header>
+        <div class="logo">Neverland by Malva</div>
         <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#availability">Availability</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <ul class="main-nav">
+                <li><a href="#home">Shop</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#custom-orders">Custom Orders</a></li>
+                <li><a href="#the-artist">The Artist</a></li>
+                <li><a href="#archive">Archive</a></li>
             </ul>
         </nav>
+        <div class="collectors-circle">
+            <a href="#">The Collectors' Circle</a>
+        </div>
     </header>
 
-    <section id="home" class="hero">
-        <h1>Welcome to <em>[Maker Name]</em></h1>
-        <p>Handcrafted collector dolls, each one unique.</p>
-        <a href="#gallery" class="btn">View Dolls</a>
-        <a href="https://www.etsy.com/your-shop" class="btn btn-secondary">Visit Etsy Shop</a>
-    </section>
+    <!-- ========================
+       MAIN SCREEN - FIRST VISITOR JOURNEY
+       ======================== -->
+    <section id="home" class="main-screen">
+        <!-- Background cinematic composition -->
+        <div class="main-composition">
+            <!-- This would be a beautiful composed image/video -->
+            <div class="composition-text">
+                <h1>COLLECTIBLE ART DOLLS</h1>
+                <p>Little figures. Timeless stories.<br>Author's collectible dolls, created by hand to preserve stories, memories and little miracles.</p>
+                <a href="#available-dolls" class="btn btn-main">Explore Available Dolls</a>
+                <a href="#collections" class="btn btn-secondary">View Collections</a>
+            </div>
+        </div>
 
-    <section id="about" class="about">
-        <h2>About the Maker</h2>
-        <p>I'm [Name], a doll artist specializing in handmade collector dolls. Each doll is sculpted, painted, and assembled with care and attention to detail.</p>
-        <p>I've been creating dolls for [number] years, and my work has been featured in [exhibitions, publications, etc.].</p>
-    </section>
-
-    <section id="gallery" class="gallery">
-        <h2>Gallery</h2>
-        <div class="grid">
-            <!-- Doll cards will be inserted here -->
+        <!-- Main Page Layout as specified -->
+        <div class="main-layout">
+            <div class="layout-column">
+                <h2>Explore the Collections</h2>
+                <p>Ballet & Music · Masquerade · Ukrainian Heritage · Fairy Tales</p>
+                <a href="#collections" class="btn btn-secondary">Explore Collections →</a>
+            </div>
+            <div class="layout-column">
+                <h2>Memory Collection</h2>
+                <p>Turn memories into lasting dolls</p>
+                <a href="#memory-collection" class="btn btn-secondary">Discover →</a>
+            </div>
+            <div class="layout-column">
+                <h2>Custom Orders</h2>
+                <p>Doll from childhood photograph, portrait, or special occasion</p>
+                <a href="#custom-orders" class="btn btn-secondary">Request Custom →</a>
+            </div>
+            <div class="layout-column">
+                <h2>The Artist</h2>
+                <p>Anna Mospan - creator behind the dolls</p>
+                <a href="#the-artist" class="btn btn-secondary">Meet Anna →</a>
+            </div>
         </div>
     </section>
 
-    <section id="availability" class="availability">
-        <h2>Availability</h2>
-        <p>Currently available dolls:</p>
-        <ul>
-            <li>Doll Name - $Price - <span class="status">Available</span></li>
-            <!-- More dolls -->
-        </ul>
-        <p>Sold out dolls are available for commission - please contact me.</p>
+    <!-- ========================
+       AVAILABLE ART DOLLS SECTION
+       ======================== -->
+    <section id="available-dolls" class="available-section">
+        <div class="section-header">
+            <h2>Available Art Dolls</h2>
+            <p>View all →</p>
+        </div>
+        <div class="dolls-grid">
+            <!-- Doll cards will be populated here -->
+            <div class="doll-card">
+                <div class="doll-image">
+                    <img src="https://images.unsplash.com/photo-1509395176874-a1884bb0ec4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="The Ballerina">
+                    <span class="collection-tag">Ballet Collection</span>
+                </div>
+                <div class="doll-info">
+                    <h3>The Ballerina</h3>
+                    <p class="collection">Ballet Collection</p>
+                    <p class="price">€75</p>
+                    <span class="status">Available</span>
+                </div>
+            </div>
+            <div class="doll-card">
+                <div class="doll-image">
+                    <img src="https://images.unsplash.com/photo-1509395176874-a1884bb0ec4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="The Masquerade Lady">
+                    <span class="collection-tag">Masquerade Collection</span>
+                </div>
+                <div class="doll-info">
+                    <h3>The Masquerade Lady</h3>
+                    <p class="collection">Masquerade Collection</p>
+                    <p class="price">€75</p>
+                    <span class="status">Available</span>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="contact" class="contact">
-        <h2>Contact</h2>
-        <p>Have questions? Want to commission a doll? Send me a message:</p>
-        <form action="https://formspree.io/f/your-form-id" method="POST">
-            <input type="text" name="name" placeholder="Your name" required>
-            <input type="email" name="email" placeholder="Your email" required>
-            <textarea name="message" rows="5" placeholder="Your message" required></textarea>
-            <button type="submit">Send</button>
-        </form>
-        <p>Alternatively, email me at <a href="mailto:info@[maker].com">info@[maker].com</a>.</p>
+    <!-- ========================
+       COLLECTIONS SECTION
+       ======================== -->
+    <section id="collections" class="collections-section">
+        <div class="section-header">
+            <h2>Art Collections</h2>
+            <p>Each collection has its own world →</p>
+        </div>
+        <div class="collections-grid">
+            <div class="collection-card">
+                <div class="collection-cover" style="background: linear-gradient(135deg, #8B0000 0%, #2D004B 100%);">
+                    <span class="collection-name">Ballet & Music</span>
+                </div>
+                <a href="#ballet-collection" class="collection-link">Explore collection →</a>
+            </div>
+            <div class="collection-card">
+                <div class="collection-cover" style="background: linear-gradient(135deg, #6B2B0F 0%, #3E0615 100%);">
+                    <span class="collection-name">Masquerade</span>
+                </div>
+                <a href="#masquerade-collection" class="collection-link">Explore collection →</a>
+            </div>
+            <div class="collection-card">
+                <div class="collection-cover" style="background: linear-gradient(135deg, #2C5F77 0%, #1A3A5C 100%);">
+                    <span class="collection-name">Ukrainian Heritage</span>
+                </div>
+                <a href="#ukrainian-heritage" class="collection-link">Explore collection →</a>
+            </div>
+            <div class="collection-card">
+                <div class="collection-cover" style="background: linear-gradient(135deg, #8B4513 0%, #5D2E1B 100%);">
+                    <span class="collection-name">Fairy Tales</span>
+                </div>
+                <a href="#fairy-tales" class="collection-link">Explore collection →</a>
+            </div>
+        </div>
     </section>
 
+    <!-- ========================
+       MEMORY COLLECTION SECTION
+       ======================== -->
+    <section id="memory-collection" class="memory-section">
+        <div class="memory-content">
+            <div class="memory-title">
+                <h2>Memory Collection</h2>
+                <p>Collection of memories</p>
+            </div>
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <div class="memory-icon">👶</div>
+                    <h3>My Childhood</h3>
+                    <p>Adults order a doll that reminds their parents of their childhood.</p>
+                    <a href="#childhood-dolls" class="memory-link">Learn more →</a>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon">🎄</div>
+                    <h3>Growing Up</h3>
+                    <p>A new Christmas ornament is created each year, reflecting a certain stage of a child's life.</p>
+                    <a href="#growing-up" class="memory-link">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       AVAILABLE DOLLS - COLLECTION INTROS
+       ======================== -->
+    <section id="ballet-collection" class="collection-detail">
+        <div class="collection-back"><a href="#collections">&larr; Back to collections</a></div>
+        <h2>Ballet & Music Collection</h2>
+        <p>Explore the graceful world of dance and music through our collectible dolls.</p>
+        <div class="collection-dolls">
+            <div class="doll-card-small">
+                <img src="https://images.unsplash.com/photo-1509395176874-a1884bb0ec4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="">
+                <div class="doll-details">
+                    <h3>The Ballerina</h3>
+                    <p>€75</p>
+                    <span class="doll-status">Available</span>
+                </div>
+            </div>
+            <!-- More dolls can be added -->
+        </div>
+    </section>
+
+    <section id="masquerade-collection" class="collection-detail">
+        <div class="collection-back"><a href="#collections">&larr; Back to collections</a></div>
+        <h2>Masquerade Collection</h2>
+        <p>Theatrical worlds of mystery and elegance.</p>
+        <div class="collection-dolls">
+            <div class="doll-card-small">
+                <img src="https://images.unsplash.com/photo-1509395176874-a1884bb0ec4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="">
+                <div class="doll-details">
+                    <h3>The Masquerade Lady</h3>
+                    <p>€75</p>
+                    <span class="doll-status">Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       CUSTOM ORDERS SECTION
+       ======================== -->
+    <section id="custom-orders" class="custom-orders-section">
+        <div class="section-header">
+            <h2>Commission a Doll</h2>
+            <p>Individual orders and family memories</p>
+        </div>
+        <div class="custom-grid">
+            <div class="custom-card">
+                <h3>From Childhood Photograph</h3>
+                <p>Turn a childhood memory into a tangible doll keepsake.</p>
+                <a href="#request-form" class="btn btn-custom">Request Custom →</a>
+            </div>
+            <div class="custom-card">
+                <h3>Portrait Doll</h3>
+                <p>A handcrafted doll capturing a loved one's likeness.</p>
+                <a href="#request-form" class="btn btn-custom">Request Custom →</a>
+            </div>
+            <div class="custom-card">
+                <h3>Family Christmas Ornament</h3>
+                <p>Annual creation reflecting a child's growing stage.</p>
+                <a href="#request-form" class="btn btn-custom">Request Custom →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       THE ARTIST SECTION
+       ======================== -->
+    <section id="the-artist" class="artist-section">
+        <div class="artist-content">
+            <div class="artist-image">
+                <!-- Would feature photo of Anna Mospan at work -->
+                <div class="artist-placeholder">
+                    <h3>The Artist & Her World</h3>
+                </div>
+            </div>
+            <div class="artist-text">
+                <h2>Anna Mospan</h2>
+                <p>Each doll begins with an idea, memory or image. From the first sketch to the last detail - it's author's work, created by hand in France.</p>
+                <p>Why each work is unique, what the name Malva means, and the journey of creating art that people want to keep forever.</p>
+                <a href="#" class="btn btn-view-video">Watch Artist's Hands →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       ARCHIVE - DIGITAL MUSEUM
+       ======================== -->
+    <section id="archive" class="archive-section">
+        <div class="section-header">
+            <h2>The Neverland Archive</h2>
+            <p>A history of little masterpieces</p>
+        </div>
+        <div class="archive-grid">
+            <div class="archive-card">
+                <h3>Koliada</h3>
+                <p>Private Collection</p>
+                <span class="status">Sold</span>
+            </div>
+            <div class="archive-card">
+                <h3>Black Swan</h3>
+                <p>Private Collection</p>
+                <span class="status">Sold</span>
+            </div>
+            <div class="archive-card">
+                <h3>Masquerade</h3>
+                <p>Private Collection</p>
+                <span class="status">Sold</span>
+            </div>
+        </div>
+        <a href="#" class="btn btn-view-all">Explore the Archive →</a>
+    </section>
+
+    <!-- ========================
+       FOOTER
+       ======================== -->
     <footer>
-        <p>&copy; [Year] [Maker Name]. All rights reserved.</p>
-        <div class="social-links">
-            <!-- Social media icons -->
+        <div class="footer-grid">
+            <div class="footer-col about">
+                <h3>Neverland by Malva</h3>
+                <p>Handcrafted collector dolls preserving stories, memories and little miracles.</p>
+            </div>
+            <div class="footer-col links">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#home">Available Dolls</a></li>
+                    <li><a href="#collections">Collections</a></li>
+                    <li><a href="#custom-orders">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-col pages">
+                <h3>Pages</h3>
+                <ul>
+                    <li><a href="#the-artist">The Artist</a></li>
+                    <li><a href="#archive">Archive</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact">
+                <h3>Contact</h3>
+                <p>Email: info@neverland-bymalva.com</p>
+                <p>Instagram: @neverlandbymalva</p>
+                <p>Language: EN / FR / UA</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Neverland by Malva. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Pinterest</a>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // Simple script for mobile menu and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile nav toggle
+            const menuBtn = document.querySelector('.menu-btn');
+            const nav = document.querySelector('nav ul');
+            
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function() {
+                    nav.classList.toggle('open');
+                });
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
 </body>
 </html>
