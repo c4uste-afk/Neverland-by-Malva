@@ -1,0 +1,633 @@
+/* ==========================================================================
+   Neverland by Malva — Interactive Gallery, Museum Archive & Atelier Logic
+   ========================================================================== */
+
+function makePlaceholder(title, subtitle, bg = "#F5ECE0", accent = "#6E1423", text = "#28060D") {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+        <rect width="600" height="750" fill="${bg}"/>
+        <rect x="24" y="24" width="552" height="702" fill="none" stroke="#C8A252" stroke-width="1.5" stroke-opacity="0.7"/>
+        <rect x="34" y="34" width="532" height="682" fill="none" stroke="#C8A252" stroke-width="0.7" stroke-opacity="0.4"/>
+        <circle cx="300" cy="270" r="78" fill="none" stroke="${accent}" stroke-width="1.4" stroke-opacity="0.65"/>
+        <path d="M225 460 C225 380 375 380 375 460" fill="none" stroke="${accent}" stroke-width="1.4" stroke-opacity="0.65"/>
+        <text x="300" y="555" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="${text}">${title}</text>
+        <text x="300" y="592" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="${accent}">${subtitle.toUpperCase()}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const AVAILABLE_DOLLS = [
+    {
+        id: "ballerina",
+        name: "The Ballerina",
+        collection: "Ballet & Music",
+        collectionTag: "THE BALLET COLLECTION",
+        price: "€75",
+        stock: 1,
+        sold: false,
+        year: "2026",
+        dimensions: "18 cm · Hand-painted porcelain clay, silk tulle, vintage lace",
+        certificate: "Signed & numbered Certificate of Authenticity included (1 of 1)",
+        story: "Poised between the curtain's hush and the first note of strings, The Ballerina wears layers of hand-dyed ivory tulle and a bodice stitched with antique gold thread. Created in France as a tribute to classical theatre.",
+        images: [
+            makePlaceholder("The Ballerina", "Ballet Collection · 1 of 1", "#F7F0E6", "#6E1423", "#28060D"),
+            makePlaceholder("Silk Tulle & Lace", "Detail Study", "#F4E8EC", "#6E1423", "#28060D"),
+            makePlaceholder("Pointe & Ribbon", "Atelier Craft", "#EFE5D8", "#6E1423", "#28060D")
+        ]
+    },
+    {
+        id: "masquerade-lady",
+        name: "The Masquerade Lady",
+        collection: "Masquerade",
+        collectionTag: "THE MASQUERADE COLLECTION",
+        price: "€75",
+        stock: 1,
+        sold: false,
+        year: "2026",
+        dimensions: "19 cm · Polymer clay, burgundy velvet, brass filigree mask",
+        certificate: "Signed & numbered Certificate of Authenticity included (1 of 1)",
+        story: "Dressed in deep wine velvet and holding a delicate gilded mask, she carries the whispered secrets of a candlelit winter ball. Every fold of her collar is hand-pleated.",
+        images: [
+            makePlaceholder("The Masquerade Lady", "Masquerade Collection · 1 of 1", "#3B0912", "#C8A252", "#FAF6F0"),
+            makePlaceholder("Gilded Filigree", "Detail Study", "#28060D", "#C8A252", "#FAF6F0")
+        ]
+    },
+    {
+        id: "berehynia",
+        name: "Malva Berehynia",
+        collection: "Ukrainian Heritage",
+        collectionTag: "UKRAINIAN HERITAGE",
+        price: "€95",
+        stock: 1,
+        sold: false,
+        year: "2026",
+        dimensions: "21 cm · Natural linen, hand-embroidered motif, dried botanicals",
+        certificate: "Signed & numbered Certificate of Authenticity included (1 of 1)",
+        story: "A gentle guardian figure inspired by traditional Ukrainian embroidery and the blooming mallow flower. Created with linen woven in small batches and fine crimson thread.",
+        images: [
+            makePlaceholder("Malva Berehynia", "Ukrainian Heritage · 1 of 1", "#F5ECE0", "#8B1E2D", "#28060D"),
+            makePlaceholder("Flax & Embroidery", "Detail Study", "#EFE5D8", "#8B1E2D", "#28060D")
+        ]
+    },
+    {
+        id: "starlight-prince",
+        name: "Keeper of Lanterns",
+        collection: "Fairy Tales",
+        collectionTag: "FAIRY TALES COLLECTION",
+        price: "€85",
+        stock: 1,
+        sold: false,
+        year: "2026",
+        dimensions: "17 cm · Wool felt, antique brass charm, hand-painted face",
+        certificate: "Signed & numbered Certificate of Authenticity included (1 of 1)",
+        story: "An original fairy-tale wanderer who lights quiet windows at dusk. Sculpted entirely by hand with a tiny brass lantern suspended from his coat.",
+        images: [
+            makePlaceholder("Keeper of Lanterns", "Fairy Tales · 1 of 1", "#2B0810", "#E2C785", "#FAF6F0"),
+            makePlaceholder("Brass Lantern", "Detail Study", "#1B0308", "#E2C785", "#FAF6F0")
+        ]
+    }
+];
+
+const COLLECTIONS_DATA = [
+    {
+        id: "ballet",
+        name: "Ballet & Music",
+        tag: "Ongoing Series · Theatre & Grace",
+        cover: makePlaceholder("Ballet & Music", "Theatrical World", "#3A0912", "#C8A252", "#FAF6F0"),
+        story: "Inspired by rehearsal rooms, silk ribbons, and timeless classical scores. Each figure captures a fleeting moment of movement frozen in fabric and clay."
+    },
+    {
+        id: "masquerade",
+        name: "Masquerade",
+        tag: "Ongoing Series · Velvet & Mystery",
+        cover: makePlaceholder("Masquerade", "Velvet & Gold", "#24040A", "#C8A252", "#FAF6F0"),
+        story: "A candlelit theatre of gilded masks, deep burgundy brocade, and quiet intrigue—celebrating the poetry of disguise and European carnival traditions."
+    },
+    {
+        id: "ukrainian",
+        name: "Ukrainian Heritage",
+        tag: "Ongoing Series · Roots & Memory",
+        cover: makePlaceholder("Ukrainian Heritage", "Linen & Malva", "#4A0E19", "#E2C785", "#FAF6F0"),
+        story: "Honoring Anna's homeland through authentic embroidery motifs, natural flax linen, winter carolers, and the symbolic mallow flower."
+    },
+    {
+        id: "fairytales",
+        name: "Fairy Tales",
+        tag: "Ongoing Series · Original Fables",
+        cover: makePlaceholder("Fairy Tales", "Timeless Fables", "#2E0B14", "#C8A252", "#FAF6F0"),
+        story: "Original storybook characters born from winter evenings, folklore, and imagination—each crafted as a one-of-a-kind companion."
+    }
+];
+
+const ARCHIVE_DOLLS = [
+    {
+        id: "arch-koliada",
+        archiveNo: "No. 018",
+        name: "Koliada",
+        collection: "Ukrainian Heritage",
+        year: "2025",
+        materials: "20 cm · Linen, sheepskin trim, brass star, natural pigments",
+        story: "Created for the winter solstice season, Koliada carries a hand-cut eight-pointed star and traditional embroidered sash. Now in a private collection in Lyon.",
+        image: makePlaceholder("Koliada", "Archive No. 018", "#350811", "#C8A252", "#FAF6F0")
+    },
+    {
+        id: "arch-black-swan",
+        archiveNo: "No. 015",
+        name: "Black Swan",
+        collection: "Ballet & Music",
+        year: "2025",
+        materials: "19 cm · Black silk organza, hand-stitched feathers, gold leaf",
+        story: "A dramatic stage figure in obsidian tulle and subtle gold accents, sculpted with poised arms and a delicate crown. Now in a private collection in Paris.",
+        image: makePlaceholder("Black Swan", "Archive No. 015", "#24040A", "#C8A252", "#FAF6F0")
+    },
+    {
+        id: "arch-masquerade",
+        archiveNo: "No. 012",
+        name: "Masquerade",
+        collection: "Masquerade",
+        year: "2024",
+        materials: "18 cm · Burgundy velvet, antique lace, Venetian-style miniature mask",
+        story: "The inaugural piece of the Masquerade world, dressed in hand-aged silk and crimson velvet. Now in a private collection in Zurich.",
+        image: makePlaceholder("Masquerade", "Archive No. 012", "#3D0A14", "#E2C785", "#FAF6F0")
+    },
+    {
+        id: "arch-childhood-1988",
+        archiveNo: "No. 021",
+        name: "Solomiya's Red Coat",
+        collection: "Memory Collection",
+        year: "2026",
+        materials: "17 cm · Boiled wool, knitted scarf, archival keepsake box",
+        story: "Commissioned from a 1988 family photograph as an anniversary gift for the client's mother. Now in a private collection in Montreal.",
+        image: makePlaceholder("Solomiya's Coat", "Archive No. 021", "#47101B", "#C8A252", "#FAF6F0")
+    },
+    {
+        id: "arch-snow-maiden",
+        archiveNo: "No. 009",
+        name: "Winter Lantern",
+        collection: "Fairy Tales",
+        year: "2024",
+        materials: "16 cm · Cotton velvet, hand-painted porcelain face, glass beads",
+        story: "A quiet winter traveler wrapped in frost-blue velvet and antique lace. Now in a private collection in Brussels.",
+        image: makePlaceholder("Winter Lantern", "Archive No. 009", "#28060D", "#C8A252", "#FAF6F0")
+    }
+];
+
+const LEGAL_CONTENT = {
+    shipping: {
+        title: "Shipping Conditions",
+        body: `
+            <p>All collectible dolls are shipped directly from Anna Mospan's atelier in France via tracked, insured postal or courier service (Colissimo International / Chronopost).</p>
+            <ul class="modal-meta-list">
+                <li><strong>Preparation Time:</strong> Available 1-of-1 works ship within 3–5 business days in archival protective packaging.</li>
+                <li><strong>Destinations:</strong> France, European Union, United Kingdom, North America, and worldwide.</li>
+                <li><strong>Customs:</strong> Buyers outside the EU are responsible for any local import duties or taxes.</li>
+            </ul>
+        `
+    },
+    returns: {
+        title: "Returns & Care",
+        body: `
+            <p>Each Neverland by Malva doll is a delicate, one-of-a-kind work of art—not a toy—intended for adult collectors and display.</p>
+            <ul class="modal-meta-list">
+                <li><strong>Returns:</strong> For ready-to-ship works within the EU, a 14-day return right applies provided the doll is returned unused in its original archival box. Custom Memory Collection commissions are bespoke and non-refundable once sculpting begins.</li>
+                <li><strong>Care:</strong> Keep away from direct sunlight, humidity, and dust. Clean gently with a soft dry brush.</li>
+            </ul>
+        `
+    },
+    payment: {
+        title: "Payment Methods",
+        body: `
+            <p>Payments are accepted in Euros (€) via secure bank transfer (SEPA), major credit/debit cards, PayPal, or through our official Etsy storefront.</p>
+            <p>For custom commissions, a 40% deposit secures your place in the studio schedule, with the remaining balance due upon completion and final photograph approval.</p>
+        `
+    },
+    privacy: {
+        title: "Confidentiality & Privacy",
+        body: `
+            <p>Personal photographs, family stories, and contact details shared for Memory Collection commissions are treated with strict confidentiality in accordance with European GDPR standards.</p>
+            <p>Reference photographs are never published or shared publicly without your explicit written permission.</p>
+        `
+    },
+    mentions: {
+        title: "Legal Notice (Mentions Légales — France)",
+        body: `
+            <p><strong>Atelier:</strong> Neverland by Malva — Anna Mospan</p>
+            <p><strong>Activity:</strong> Creation and sale of handcrafted collectible art dolls (Pièces uniques d'artisanat d'art).</p>
+            <p><strong>Location:</strong> France · Contact: info@neverland-bymalva.com</p>
+            <p>All photographs, character designs, and texts on this website are the exclusive intellectual property of Anna Mospan.</p>
+        `
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    let showAllAvailable = false;
+
+    // 1. Header scroll effect & mobile menu
+    const header = document.getElementById("site-header");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mainNav = document.getElementById("main-nav");
+
+    window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    if (mobileMenuBtn && mainNav) {
+        mobileMenuBtn.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("open");
+            mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mainNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                mainNav.classList.remove("open");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
+    // 2. Language switcher
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const lang = btn.getAttribute("data-lang");
+            applyTranslations(lang);
+            const toggleBtn = document.getElementById("toggle-all-dolls-btn");
+            if (toggleBtn && TRANSLATIONS[lang]) {
+                toggleBtn.textContent = showAllAvailable
+                    ? TRANSLATIONS[lang].shop_show_featured
+                    : TRANSLATIONS[lang].shop_view_all;
+            }
+        });
+    });
+
+    // 3. Render Available Dolls
+    const availableGrid = document.getElementById("available-dolls-grid");
+    const toggleAllBtn = document.getElementById("toggle-all-dolls-btn");
+
+    function renderAvailableDolls() {
+        const list = showAllAvailable ? AVAILABLE_DOLLS : AVAILABLE_DOLLS.slice(0, 2);
+        availableGrid.innerHTML = list.map((doll) => `
+            <article class="doll-card" data-doll-id="${doll.id}" tabindex="0">
+                <div class="doll-card-media">
+                    <img src="${doll.images[0]}" alt="${doll.name}">
+                    <span class="doll-badge ${doll.sold ? "is-sold" : ""}">
+                        ${doll.sold ? "Sold · Private Collection" : "1 of 1 · Available"}
+                    </span>
+                </div>
+                <div class="doll-card-body">
+                    <p class="doll-collection-label">${doll.collectionTag}</p>
+                    <h3 class="doll-card-title">${doll.name}</h3>
+                    <div class="doll-card-footer">
+                        <span class="doll-price">${doll.sold ? "Private Collection" : doll.price}</span>
+                        <span class="doll-inspect-hint">View story &rarr;</span>
+                    </div>
+                </div>
+            </article>
+        `).join("");
+
+        availableGrid.querySelectorAll(".doll-card").forEach((card) => {
+            card.addEventListener("click", () => {
+                openDollModal(card.getAttribute("data-doll-id"));
+            });
+        });
+    }
+
+    if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+            showAllAvailable = !showAllAvailable;
+            renderAvailableDolls();
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            toggleAllBtn.textContent = showAllAvailable ? dict.shop_show_featured : dict.shop_view_all;
+        });
+    }
+
+    // 4. Render Collections
+    const collectionsGrid = document.getElementById("collections-grid");
+    function renderCollections() {
+        collectionsGrid.innerHTML = COLLECTIONS_DATA.map((col) => `
+            <article class="collection-card" data-collection-id="${col.id}" tabindex="0">
+                <img class="collection-card-bg" src="${col.cover}" alt="${col.name}">
+                <div class="collection-card-overlay">
+                    <p class="collection-card-tag">${col.tag}</p>
+                    <h3 class="collection-card-title">${col.name}</h3>
+                    <p class="collection-card-story">${col.story}</p>
+                    <span class="collection-explore-link">Explore collection &rarr;</span>
+                </div>
+            </article>
+        `).join("");
+
+        collectionsGrid.querySelectorAll(".collection-card").forEach((card) => {
+            card.addEventListener("click", () => {
+                openCollectionModal(card.getAttribute("data-collection-id"));
+            });
+        });
+    }
+
+    // 5. Render Archive with Year & Collection Filters
+    const archiveGrid = document.getElementById("archive-grid");
+    const colFilter = document.getElementById("archive-collection-filter");
+    const yearFilter = document.getElementById("archive-year-filter");
+
+    function renderArchive() {
+        const selectedCol = colFilter ? colFilter.value : "all";
+        const selectedYear = yearFilter ? yearFilter.value : "all";
+
+        const filtered = ARCHIVE_DOLLS.filter((item) => {
+            const matchCol = selectedCol === "all" || item.collection === selectedCol;
+            const matchYear = selectedYear === "all" || item.year === selectedYear;
+            return matchCol && matchYear;
+        });
+
+        if (filtered.length === 0) {
+            archiveGrid.innerHTML = `<p class="light-muted" style="grid-column: 1/-1; text-align:center;">No archived works match this filter yet.</p>`;
+            return;
+        }
+
+        archiveGrid.innerHTML = filtered.map((item) => `
+            <article class="archive-card" data-archive-id="${item.id}" tabindex="0">
+                <div class="archive-card-media">
+                    <img src="${item.image}" alt="${item.name}">
+                    <span class="archive-number">${item.archiveNo}</span>
+                </div>
+                <p class="archive-card-meta">${item.collection} · ${item.year}</p>
+                <h3>${item.name}</h3>
+                <p class="archive-status">Sold — Private Collection</p>
+            </article>
+        `).join("");
+
+        archiveGrid.querySelectorAll(".archive-card").forEach((card) => {
+            card.addEventListener("click", () => {
+                openArchiveModal(card.getAttribute("data-archive-id"));
+            });
+        });
+    }
+
+    if (colFilter) colFilter.addEventListener("change", renderArchive);
+    if (yearFilter) yearFilter.addEventListener("change", renderArchive);
+
+    // 6. Modal System
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalBody = document.getElementById("modal-body");
+    const modalClose = document.getElementById("modal-close");
+
+    function openModal(html) {
+        modalBody.innerHTML = html;
+        modalBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modalBackdrop.hidden = true;
+        modalBody.innerHTML = "";
+        document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modalBackdrop.hidden) closeModal();
+    });
+
+    function openDollModal(dollId) {
+        const doll = AVAILABLE_DOLLS.find((d) => d.id === dollId);
+        if (!doll) return;
+
+        const thumbsHtml = doll.images.map((src, idx) => `
+            <button type="button" class="${idx === 0 ? "active" : ""}" data-src="${src}">
+                <img src="${src}" alt="${doll.name} detail ${idx + 1}">
+            </button>
+        `).join("");
+
+        openModal(`
+            <div class="modal-doll-layout">
+                <div class="modal-doll-gallery">
+                    <img id="modal-main-img" src="${doll.images[0]}" alt="${doll.name}">
+                    <div class="modal-thumbs">${thumbsHtml}</div>
+                </div>
+                <div>
+                    <p class="section-kicker">${doll.collectionTag}</p>
+                    <h2 id="modal-title" class="section-title">${doll.name}</h2>
+                    <p class="doll-price" style="margin-bottom:1rem;">${doll.sold ? "Sold — Private Collection" : doll.price}</p>
+                    <p style="color: var(--text-muted);">${doll.story}</p>
+                    <ul class="modal-meta-list">
+                        <li><strong>Materials &amp; Size:</strong> ${doll.dimensions}</li>
+                        <li><strong>Edition:</strong> ${doll.sold ? "0 of 1 remaining (Archived)" : "1 of 1 — Unique Work"}</li>
+                        <li><strong>Certificate:</strong> ${doll.certificate}</li>
+                    </ul>
+                    ${doll.sold
+                        ? `<p class="form-feedback">This unique piece has found its collector and now resides in a private collection.</p>`
+                        : `<button type="button" class="btn btn-primary" id="acquire-doll-btn">Acquire This Work (${doll.price})</button>
+                           <p id="acquire-feedback" class="form-feedback" style="margin-top:0.75rem;"></p>`
+                    }
+                </div>
+            </div>
+        `);
+
+        modalBody.querySelectorAll(".modal-thumbs button").forEach((thumb) => {
+            thumb.addEventListener("click", () => {
+                document.getElementById("modal-main-img").src = thumb.getAttribute("data-src");
+                modalBody.querySelectorAll(".modal-thumbs button").forEach((b) => b.classList.remove("active"));
+                thumb.classList.add("active");
+            });
+        });
+
+        const acquireBtn = document.getElementById("acquire-doll-btn");
+        if (acquireBtn) {
+            acquireBtn.addEventListener("click", () => {
+                doll.sold = true;
+                doll.stock = 0;
+                renderAvailableDolls();
+                acquireBtn.disabled = true;
+                acquireBtn.textContent = "Reserved — Private Collection";
+                document.getElementById("acquire-feedback").textContent =
+                    "Thank you! Because each work is 1 of 1, this doll is now marked as Sold in the gallery. Anna will contact you with payment and insured shipping details from France.";
+            });
+        }
+    }
+
+    function openCollectionModal(colId) {
+        const col = COLLECTIONS_DATA.find((c) => c.id === colId);
+        if (!col) return;
+
+        const matchingAvailable = AVAILABLE_DOLLS.filter((d) => d.collection === col.name);
+        const matchingArchived = ARCHIVE_DOLLS.filter((a) => a.collection === col.name);
+
+        const cardsHtml = [
+            ...matchingAvailable.map((d) => `
+                <div class="modal-mini-card" data-open-doll="${d.id}">
+                    <img src="${d.images[0]}" alt="${d.name}">
+                    <p class="doll-collection-label">${d.sold ? "Private Collection" : d.price}</p>
+                    <h4>${d.name}</h4>
+                </div>
+            `),
+            ...matchingArchived.map((a) => `
+                <div class="modal-mini-card" data-open-archive="${a.id}">
+                    <img src="${a.image}" alt="${a.name}">
+                    <p class="doll-collection-label">${a.year} · Sold</p>
+                    <h4>${a.name}</h4>
+                </div>
+            `)
+        ].join("");
+
+        openModal(`
+            <p class="section-kicker">${col.tag}</p>
+            <h2 id="modal-title" class="section-title">${col.name}</h2>
+            <p style="color:var(--text-muted); max-width:680px; margin-bottom:1.5rem;">${col.story}</p>
+            <div class="gold-rule"><span></span></div>
+            <h3 style="margin-bottom:0.5rem;">Characters in This World</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Collections grow over time and remain open for viewing even after works find their homes.</p>
+            <div class="modal-collection-grid">${cardsHtml}</div>
+        `);
+
+        modalBody.querySelectorAll("[data-open-doll]").forEach((el) => {
+            el.addEventListener("click", () => openDollModal(el.getAttribute("data-open-doll")));
+        });
+        modalBody.querySelectorAll("[data-open-archive]").forEach((el) => {
+            el.addEventListener("click", () => openArchiveModal(el.getAttribute("data-open-archive")));
+        });
+    }
+
+    function openArchiveModal(archId) {
+        const item = ARCHIVE_DOLLS.find((a) => a.id === archId);
+        if (!item) return;
+
+        openModal(`
+            <div class="modal-doll-layout">
+                <div class="modal-doll-gallery">
+                    <img src="${item.image}" alt="${item.name}">
+                </div>
+                <div>
+                    <p class="section-kicker">Neverland Archive · ${item.archiveNo}</p>
+                    <h2 id="modal-title" class="section-title">${item.name}</h2>
+                    <p style="font-style:italic; color:var(--burgundy); margin-bottom:1rem;">Status: Sold — Private Collection</p>
+                    <p style="color:var(--text-muted);">${item.story}</p>
+                    <ul class="modal-meta-list">
+                        <li><strong>Collection:</strong> ${item.collection}</li>
+                        <li><strong>Year of Creation:</strong> ${item.year}</li>
+                        <li><strong>Materials &amp; Size:</strong> ${item.materials}</li>
+                        <li><strong>Archive Number:</strong> ${item.archiveNo}</li>
+                    </ul>
+                </div>
+            </div>
+        `);
+    }
+
+    function openArtistStoryModal() {
+        openModal(`
+            <p class="section-kicker">The Artist &amp; Her World</p>
+            <h2 id="modal-title" class="section-title">Anna Mospan — Neverland by Malva</h2>
+            <p style="color:var(--text-muted); margin-bottom:1rem;">
+                Every doll in Neverland by Malva is born in a quiet atelier in France, where Ukrainian artistic roots meet European theatrical tradition.
+            </p>
+            <ul class="modal-meta-list">
+                <li><strong>What Malva Means:</strong> In Ukrainian, <em>Malva</em> is the mallow flower—a symbol of home, tenderness, memory, and quiet strength.</li>
+                <li><strong>How a Doll is Born:</strong> From pencil sketch and hand-sculpted features to hand-painted expressions and costumes sewn from natural silk, flax linen, and vintage lace.</li>
+                <li><strong>Why People Keep Them:</strong> These are not mass-produced objects, but small vessels of memory meant to be passed down across generations.</li>
+            </ul>
+            <p style="font-style:italic; color:var(--burgundy);">
+                "When a collector holds one of my figures, I want them to feel the warmth of the hands that shaped it—and a quiet spark of their own story."
+            </p>
+        `);
+    }
+
+    const openArtistBtn = document.getElementById("open-artist-story-btn");
+    const readFullStoryBtn = document.getElementById("read-full-story-btn");
+    if (openArtistBtn) openArtistBtn.addEventListener("click", openArtistStoryModal);
+    if (readFullStoryBtn) readFullStoryBtn.addEventListener("click", openArtistStoryModal);
+
+    // Legal Modals
+    document.querySelectorAll(".footer-modal-link").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-legal");
+            const data = LEGAL_CONTENT[key];
+            if (!data) return;
+            openModal(`
+                <p class="section-kicker">Atelier Information · France</p>
+                <h2 id="modal-title" class="section-title">${data.title}</h2>
+                <div style="color:var(--text-muted);">${data.body}</div>
+            `);
+        });
+    });
+
+    // 7. Custom Order Examples & Photo Upload Preview
+    const commissionSelect = document.getElementById("commission-type");
+    document.querySelectorAll(".commission-example-card, .select-commission-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const type = btn.getAttribute("data-type");
+            if (commissionSelect && type) {
+                commissionSelect.value = type;
+            }
+            document.querySelectorAll(".commission-example-card").forEach((c) => c.classList.remove("selected"));
+            if (btn.classList.contains("commission-example-card")) {
+                btn.classList.add("selected");
+            }
+            document.getElementById("request-form").scrollIntoView({ behavior: "smooth" });
+        });
+    });
+
+    const photoInput = document.getElementById("photo-upload");
+    const previewContainer = document.getElementById("photo-preview-container");
+    const previewImg = document.getElementById("photo-preview-img");
+    const removePhotoBtn = document.getElementById("remove-photo-btn");
+
+    if (photoInput) {
+        photoInput.addEventListener("change", () => {
+            const file = photoInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewContainer.hidden = false;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    if (removePhotoBtn) {
+        removePhotoBtn.addEventListener("click", () => {
+            photoInput.value = "";
+            previewImg.src = "";
+            previewContainer.hidden = true;
+        });
+    }
+
+    const customForm = document.getElementById("custom-order-form");
+    const customFeedback = document.getElementById("custom-form-feedback");
+    if (customForm) {
+        customForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("client-name").value.trim();
+            customFeedback.textContent = `Thank you, ${name}. Your custom doll request has been received—Anna will reply personally within 48 hours to discuss your story and pricing.`;
+            customForm.reset();
+            if (previewContainer) previewContainer.hidden = true;
+        });
+    }
+
+    // 8. Collectors' Circle Newsletter
+    const newsletterForm = document.getElementById("newsletter-form");
+    const newsletterFeedback = document.getElementById("newsletter-feedback");
+    if (newsletterForm) {
+        newsletterForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            newsletterFeedback.textContent = "Welcome to The Collectors' Circle. You will receive 24-hour early access before new collections open.";
+            newsletterForm.reset();
+        });
+    }
+
+    // 9. Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Initial Renders
+    renderAvailableDolls();
+    renderCollections();
+    renderArchive();
+});
