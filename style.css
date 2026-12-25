@@ -154,6 +154,7 @@ header nav a:hover { color: var(--burgundy-medium); }
     align-items: center;
     justify-content: center;
     padding: 2rem;
+    overflow: hidden;
 }
 
 .main-composition::before {
@@ -170,10 +171,24 @@ header nav a:hover { color: var(--burgundy-medium); }
     pointer-events: none;
 }
 
+.main-composition::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.15), transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(139, 0, 0, 0.1), transparent 50%);
+    pointer-events: none;
+}
+
 .composition-text {
     text-align: center;
     color: var(--burgundy-dark);
     max-width: 800px;
+    position: relative;
+    z-index: 10;
 }
 
 .composition-text h1 {
@@ -184,6 +199,7 @@ header nav a:hover { color: var(--burgundy-medium); }
     margin-bottom: 1rem;
     text-transform: uppercase;
     line-height: 1.1;
+    color: var(--burgundy-dark);
 }
 
 .composition-text p {
@@ -238,10 +254,25 @@ header nav a:hover { color: var(--burgundy-medium); }
 .main-layout {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    gap: 1.5rem;
     max-width: 1000px;
     margin: 0 auto;
     padding: 2rem;
+}
+
+.main-layout > * {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(45, 0, 75, 0.05);
+    border-bottom: 3px solid rgba(139, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.main-layout > *:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(45, 0, 75, 0.08);
+    border-color: var(--gold);
 }
 
 .main-layout .layout-column {
@@ -249,12 +280,14 @@ header nav a:hover { color: var(--burgundy-medium); }
     padding: 1.5rem;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(45, 0, 75, 0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
+    border-bottom: 3px solid rgba(139, 0, 0, 0.1);
+    transition: all 0.3s;
 }
 
 .main-layout .layout-column:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 20px rgba(45, 0, 75, 0.1);
+    box-shadow: 0 8px 25px rgba(45, 0, 75, 0.08);
+    border-color: var(--gold);
 }
 
 .main-layout h2 {
@@ -282,6 +315,18 @@ header nav a:hover { color: var(--burgundy-medium); }
 .section-header {
     text-align: center;
     margin-bottom: 4rem;
+    position: relative;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .section-header h2 {
@@ -296,7 +341,7 @@ header nav a:hover { color: var(--burgundy-medium); }
     color: var(--text-mild);
     font-size: 1.1rem;
     max-width: 600px;
-    margin: 0 auto;
+    margin: 1.5rem auto 0;
 }
 
 .available-section .dolls-grid {
@@ -409,6 +454,26 @@ header nav a:hover { color: var(--burgundy-medium); }
     overflow: hidden;
     text-align: center;
     transition: transform 0.3s;
+    border: 1px solid rgba(139, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.collection-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 2px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.collection-card:hover::before {
+    transform: scaleX(1);
 }
 
 .collection-card:hover {
@@ -507,10 +572,20 @@ header nav a:hover { color: var(--burgundy-medium); }
 }
 
 .memory-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    display: block;
-}
+                    display: inline-block;
+                    width: 28px;
+                    height: 28px;
+                    background: linear-gradient(135deg, var(--burgundy-medium), var(--gold));
+                    border-radius: 6px;
+                    font-size: 0.7rem;
+                    font-weight: bold;
+                    color: var(--white);
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 1rem;
+                    text-align: center;
+                    line-height: 28px;
+                }
 
 .memory-card h3 {
     color: var(--burgundy-medium);
@@ -860,27 +935,31 @@ footer {
 
 .social-links {
     display: flex;
-    gap: 1rem;
+    gap: 1.2rem;
     margin-top: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .social-links a {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1.2rem;
-    transition: background 0.3s, color 0.3s;
+    width: 44px;
+    height: 44px;
+    background: rgba(45, 0, 75, 0.3);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .social-links a:hover {
     background: var(--gold);
     color: var(--burgundy-dark);
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
 }
 
 .footer-bottom {
