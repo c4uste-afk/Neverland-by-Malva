@@ -19,7 +19,7 @@
     --gold-light: #E8C565;
     --gold-line: rgba(212, 175, 55, 0.35);
     --text-ink: #333333;
-    --text-muted: #555555;
+    --text-muted: #4A4A4A;
     --text-light: #F9F0E8;
     --text-light-muted: rgba(249, 240, 232, 0.78);
     --status-available: #4CAF50;
@@ -1716,10 +1716,23 @@ h1, h2, h3, h4 {
 /* ========== VISUAL REFINEMENTS ========== */
 
 /* Focus states for accessibility + aesthetic */
+:focus-visible:not(.btn-primary):not(.btn-outline) {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    transition: outline 0.2s;
+}
+
 .commission-example-card:focus, .doll-card:focus, .archive-card:focus {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
     transition: outline 0.2s;
+}
+
+/* Nav and nav link focus */
+.main-nav a:focus-visible,
+.lang-btn:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 2px;
 }
 
 /* Enhanced card hover with natural transition */
