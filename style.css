@@ -2166,15 +2166,15 @@ h1, h2, h3, h4 {
 
 /* ========== Image Hover Effects ========== */
 
-.doll-item:hover {
+.doll-card:hover {
     transform: translateY(-4px);
     transition: transform .2s ease-out;
     box-shadow: 0 12px 30px rgba(0,0,0,.15);
 }
 
-.doll-item .doll-caption { opacity:0; transition: opacity .2s; }
-.doll-item:hover .doll-caption { opacity:1; }
+.doll-card .doll-caption { opacity:0; transition: opacity .2s; }
+.doll-card:hover .doll-caption { opacity:1; }
 
 @media (prefers-reduced-motion: reduce) {
-    .doll-item:hover { transform: none !important; }
+    .doll-card:hover { transform: none !important; }
 }
