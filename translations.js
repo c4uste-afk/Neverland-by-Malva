@@ -98,6 +98,7 @@ const TRANSLATIONS = {
         circle_desc: "Be the first to discover new collections, exclusive 1-of-1 releases, and stories from the artist's studio. Members receive 24-hour early access before open sale.",
         circle_btn: "Join the Circle",
 
+        footer_title: "Neverland by Malva",
         footer_desc: "Collectible art dolls handcrafted in France by Anna Mospan. Little figures, timeless stories.",
         footer_explore: "Explore",
         footer_info: "Information (France)",
@@ -204,6 +205,7 @@ const TRANSLATIONS = {
         circle_desc: "Découvrez en avant-première les nouvelles collections, éditions 1/1 et récits de l'atelier. Accès privilégié 24 heures avant l'ouverture publique.",
         circle_btn: "Rejoindre le Cercle",
 
+        footer_title: "Neverland by Malva",
         footer_desc: "Poupées d'art de collection façonnées en France par Anna Mospan. Petites silhouettes, histoires éternelles.",
         footer_explore: "Explorer",
         footer_info: "Informations (France)",
@@ -310,7 +312,8 @@ const TRANSLATIONS = {
         circle_desc: "Дізнавайтеся першими про нові колекції, ексклюзивні релізи 1/1 та історії з майстерні. Підписники отримують ранній доступ за 24 години до відкритого продажу.",
         circle_btn: "Приєднатися",
 
-        footer_desc: "Колекційні арт-ляльки ручної роботи від Анни Моспан (Франція). Маленькі фігурки, вічні історії.",
+        footer_title: "Neverland by Malva",
+        footer_desc: "Колекційні арт-ляльки ручної роботи від Анні Моспан (Франція). Маленькі фігурки, вічні історії.",
         footer_explore: "Навігація",
         footer_info: "Інформація (Франція)",
         footer_contact: "Контакти",

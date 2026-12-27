@@ -1653,6 +1653,19 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 768px) {
+    /* Main content grids */
+    .dolls-grid,
+    .collections-grid,
+    .commission-examples-grid,
+    .memory-concepts-grid,
+    .artist-layout,
+    .footer-grid,
+    .artist-pillars,
+    .modal-doll-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Nav and layout adjustments */
     .main-nav {
         display: none;
         position: absolute;
@@ -1663,55 +1676,144 @@ h1, h2, h3, h4 {
         border-bottom: 1px solid var(--gold);
         padding: 1.5rem 2rem;
     }
-
     .main-nav.open {
         display: block;
     }
-
     .main-nav ul {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
     }
-
     .mobile-menu-btn {
         display: flex;
     }
-
-    .collections-grid,
-    .commission-examples-grid,
-    .atelier-form .form-row,
-    .footer-grid,
-    .artist-pillars {
-        grid-template-columns: 1fr;
+    .main-nav a {
+        font-size: 0.7rem;
+    }
+    
+    /* Social links - stack on mobile */
+    .social-links a {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .social-links a:hover {
+        transform: translateY(0) scale(1);
+        box-shadow: none;
     }
 
-    .memory-hero {
+    /* Hero section mobile optimizations */
+    .hero-section {
+        padding: 6rem 1rem 3rem;
+    }
+
+    .hero-frame {
+        padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .hero-grid {
+        gap: 2rem;
+    }
+
+    .eyebrow {
+        font-size: 0.7rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .gold-rule span {
+        width: 80px;
+    }
+
+    /* Doll card mobile optimizations */
+    .doll-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(139, 0, 0, 0.05);
+    }
+
+    .doll-card-media {
+        margin-bottom: 1rem;
+        border-radius: 4px;
+    }
+
+    .doll-card-title {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .doll-price {
+        font-size: 1.2rem;
+    }
+
+    /* Collection card mobile optimizations */
+    .collection-card {
+        min-height: auto;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .collection-card-bg {
+        opacity: 0.7;
+    }
+
+    .collection-card-title {
+        font-size: 1.7rem;
+    }
+
+    /* Memory concept card mobile optimizations */
+    .memory-concept-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .memory-concept-card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+    }
+
+
+    /* Custom example card mobile optimizations */
+    .commission-example-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .ex-num {
+        font-size: 0.65rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .commission-example-card h3 {
+        font-size: 1.3rem;
+    }
+
+    /* Footer mobile optimizations */
+    .footer-grid {
+        gap: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer-bottom {
         flex-direction: column;
-        align-items: flex-start;
+        gap: 1rem;
+        text-align: center;
+        font-size: 0.85rem;
     }
 
-    .newsletter-form {
-        flex-direction: column;
+    .footer-bottom p {
+        order: -1;
     }
-
-    .comp-inset-top,
-    .comp-inset-bottom {
-        display: none;
-    }
-
-    .atelier-composition {
-        padding: 0;
-    }
-
-    .comp-caption {
-        left: 1rem;
-    }
-
-    .artist-hands-badge {
-        right: 0.75rem;
-        bottom: 0.75rem;
-    }
+}
 }
 
 /* ========== VISUAL REFINEMENTS ========== */
@@ -1764,57 +1866,6 @@ h1, h2, h3, h4 {
 /* ============= MOBILE RESPONSIVE FIXES ============= */
 
 /* Ensure all grids become single column on mobile devices max-width 768px */
-@media (max-width: 768px) {
-    /* Main content grids */
-    .dolls-grid,
-    .collections-grid,
-    .commission-examples-grid,
-    .memory-concepts-grid,
-    .artist-layout,
-    .footer-grid,
-    .artist-pillars,
-    .modal-doll-layout {
-        grid-template-columns: 1fr !important;
-    }
-    
-    /* Nav and layout adjustments */
-    .main-nav a {
-        font-size: 0.7rem;
-    }
-    
-    /* Social links - stack on mobile */
-    .social-links a {
-        flex: 1;
-        text-align: center;
-    }
-    
-    .social-links a:hover {
-        transform: translateY(0) scale(1);
-        box-shadow: none;
-    }
-
-/* Hero section mobile optimizations */
-.hero-section {
-    padding: 6rem 1rem 3rem;
-}
-
-.hero-frame {
-    padding: clamp(1.5rem, 4vw, 3rem);
-}
-
-.hero-grid {
-    gap: 2rem;
-}
-
-.eyebrow {
-    font-size: 0.7rem;
-    margin-bottom: 0.5rem;
-}
-
-.hero-title {
-    font-size: clamp(2.5rem, 8vw, 3.5rem);
-    margin-bottom: 0.5rem;
-}
 
 .hero-tagline {
     font-size: 1.3rem;
@@ -1916,7 +1967,6 @@ h1, h2, h3, h4 {
 }
 
 /* Brand logo mobile size */
-@media (max-width: 768px) {
     .brand-logo-img {
         height: 44px;
     }
