@@ -1907,3 +1907,56 @@ h1, h2, h3, h4 {
         height: 44px;
     }
 }
+
+/* ============ FINAL VISUAL POLISH ============= */
+
+/* Subtle focus-visible for all focusable elements */
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: var(--radius-sm);
+}
+
+/* Hove enhancements for cards */
+.doll-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collection-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-4px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.commission-example-card:hover {
+    border-color: var(--burgundy);
+    background: var(--bg-cream);
+    transform: translateY(-3px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Button hover ripple effect (enhanced) */
+.btn-primary:hover {
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Hover state for nav links */
+.main-nav a:hover {
+    color: var(--burgundy);
+}
+
+/* Reduced motion refinements */
+@media (prefers-reduced-motion: reduce) {
+    .doll-card:hover,
+    .collection-card:hover,
+    .commission-example-card:hover {
+        transform: none !important;
+        transition: none !important;
+    }
+    .btn-primary:hover {
+        box-shadow: 0 6px 20px rgba(45, 0, 75, 0.15);
+    }
+}
