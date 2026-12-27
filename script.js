@@ -663,13 +663,14 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================================================================
 
 // ----- Configuration -------------------------------------------------
-const IDLE_TIMEOUT_MIN = 55;      // how long no activity --> session "done"
-const COMMIT_MARKER_AGE_MAX_MIN = 5; // only remind if last commit >5min old
+const IDLE_TIMEOUT_MIN = 10;      // how long no activity --> show reminder (lowered for practical use)
+const CHECK_INTERVAL_MS = 60_000; // check every minute
 
 // ----- State ---------------------------------------------------------
 let idleCount = 0;
 let lastActivity = Date.now();
 let reminderTimeout = null;
+let shownReminderTime = null; // debounce: dont show multiple times quickly
 
 // ----- Listen for mouse / keyboard activity -------------------------
 const activityEvents = [
@@ -691,73 +692,30 @@ function idleTimer() {
     const now = Date.now();
     const elapsedMin = (now - lastActivity) / 60_000;
 
+    // If enough time has passed since last activity AND since last shown reminder
     if (elapsedMin >= IDLE_TIMEOUT_MIN) {
-        checkAndRemind();
-    } else {
-        idleCount = Math.floor(elapsedMin);
-    }
-}
+        const timeSinceLastReminder = shownReminderTime
+            ? (now - shownReminderTime) / 60_000
+            : 0;
 
-// run every ~30s
-setInterval(idleTimer, 30_000);
-
-// ----- Read the git commit marker (File System Access or fetch) -----
-async function readCommitMarker() {
-    // Try File System Access API first
-    try {
-        const handle = await window.showOpenFilePicker({
-            types: [{ description: "Text file", accept: { "text/plain": [".txt"] } }],
-            multiple: false,
-        });
-        const file = await handle[0].getFile();
-        const text = await file.text();
-        return text.trim(); // e.g. "a1b2c3d 2026-01-07T12:34:56Z"
-    } catch (e) {
-        // Fallback: try fetching from root (if served by local static server)
-        try {
-            const resp = await fetch("/.lastcommit.txt", { cache: "no-store" });
-            if (resp.ok) {
-                const text = await resp.text();
-                return text.trim();
-            }
-        } catch (e2) {
-            // APIs not available
+        // Only show reminder if either:
+        // - Its been >5min since last reminder (prevents spamming), OR
+        // - This is a fresh session start (elapsedMin >= IDLE_TIMEOUT_MIN)
+        if (timeSinceLastReminder >= 5 || shownReminderTime === null) {
+            showReminder("Back to work! \u{1F33B}");
+            shownReminderTime = now;
         }
+
+        // Schedule next check but avoid re-triggering immediately
+        reminderTimeout = setTimeout(() => { /* continue checking */ }, CHECK_INTERVAL_MS);
+    } else {
+        // Schedule next check
+        reminderTimeout = setTimeout(idleTimer, CHECK_INTERVAL_MS);
     }
-    return null;
 }
 
-// ----- Core: decide whether to show reminder -----------------------
-async function checkAndRemind() {
-    const markerText = await readCommitMarker();
-    if (!markerText) {
-        // No marker yet - show generic reminder after idle
-        showReminder("Time to get to work! \u{1F33B}");
-        return;
-    }
-
-    // Parse marker: "sha timestamp"
-    const parts = markerText.split(" ");
-    if (parts.length < 2) {
-        showReminder("Time to get to work! \u{1F33B}");
-        return;
-    }
-
-    const commitTS = parts[1];
-    const commitDate = new Date(commitTS).getTime();
-    const now = Date.now();
-    const ageMin = (now - commitDate) / 60_000;
-
-    // If commit is newer than grace period, wait longer before reminding
-    if (ageMin <= COMMIT_MARKER_AGE_MAX_MIN) {
-        // Too recent - schedule another check in 60s
-        reminderTimeout = setTimeout(checkAndRemind, 60_000);
-        return;
-    }
-
-    // Commit old enough --> show reminder
-    showReminder("Back to work! \u{1F680}");
-}
+// Start the idle timer
+setTimeout(idleTimer, CHECK_INTERVAL_MS);
 
 // ----- Show the toast/notification ---------------------------------
 function showReminder(message) {
@@ -784,25 +742,12 @@ function showReminder(message) {
         border: 2px solid var(--gold);
     ";
 
-    // Optional desktop notification (if permission granted)
-    let notify = null;
-    if (Notification.permission === "granted") {
-        notify = new Notification("Get back to work", { body: message });
-    } else if (Notification.permission !== "denied") {
-        Notification.requestPermission().then(perm => {
-            if (perm === "granted") {
-                notify = new Notification("Get back to work", { body: message });
-            }
-        });
-    }
-
     toast.textContent = message;
     document.body.appendChild(toast);
 
     // Auto-remove after 8s, or on click
     const cleanup = () => {
         toast.remove();
-        if (notify) notify.close();
     };
     setTimeout(cleanup, 8000);
     toast.addEventListener("click", cleanup);
@@ -823,6 +768,8 @@ function showReminder(message) {
 
 // ----- Initial check on load ----------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
-    // Run initial check after a short delay to let activity events fire
-    setTimeout(checkAndRemind, 10000);
+    // Initial check after 30 seconds to let activity events settle
+    setTimeout(() => {
+        // Dont show immediately - let the idle timer handle it
+    }, 30_000);
 });
