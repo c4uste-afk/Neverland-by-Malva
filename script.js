@@ -10,6 +10,17 @@ function escapeXml(str) {
         .replace(/"/g, "&quot;");
 }
 
+// Helper: translate a key, falling back through current lang -> en -> fallback
+function t(key, fallback) {
+    if (typeof TRANSLATIONS !== "undefined" && TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) {
+        return TRANSLATIONS[currentLang][key];
+    }
+    if (typeof TRANSLATIONS !== "undefined" && TRANSLATIONS.en && TRANSLATIONS.en[key]) {
+        return TRANSLATIONS.en[key];
+    }
+    return fallback || key;
+}
+
 function makePlaceholder(title, subtitle, bg = "#F5ECE0", accent = "#6E1423", text = "#28060D") {
     const safeTitle = escapeXml(title);
     const safeSub = escapeXml(subtitle.toUpperCase());
@@ -286,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="doll-card-media">
                     <img src="${doll.images[0]}" alt="${doll.name}">
                     <span class="doll-badge ${doll.sold ? "is-sold" : ""}">
-                        ${doll.sold ? "Sold · Private Collection" : "1 of 1 · Available"}
+                        ${doll.sold ? t("sold_private_collection", "Sold · Private Collection") : t("one_of_one", "1 of 1 · Available")}
                     </span>
                 </div>
                 <div class="doll-card-body">
@@ -354,19 +365,19 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (filtered.length === 0) {
-            archiveGrid.innerHTML = `<p class="light-muted" style="grid-column: 1/-1; text-align:center;">No archived works match this filter yet.</p>`;
+            archiveGrid.innerHTML = `<p class="light-muted" style="grid-column: 1/-1; text-align:center;">${t("arch_no_results", "No dolls match the selected filters.")}</p>`;
             return;
         }
 
         archiveGrid.innerHTML = filtered.map((item) => `
-            <article class="archive-card archive-doll-item" data-archive-id="${item.id}" tabindex="0">
+            <article class="archive-card archive-doll-item" data-archive-id="${item.id}" data-collection="${item.collection}" data-year="${item.year}" tabindex="0">
                 <div class="archive-card-media">
                     <img src="${item.image}" alt="${item.name}">
                     <span class="archive-number">${item.archiveNo}</span>
                 </div>
                 <p class="archive-card-meta">${item.collection} · ${item.year}</p>
                 <h3>${item.name}</h3>
-                <p class="archive-status">Sold — Private Collection</p>
+                <p class="archive-status">${t("archive_status_sold", "Sold — Private Collection")}</p>
             </article>
         `).join("");
 
@@ -377,8 +388,23 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    if (colFilter) colFilter.addEventListener("change", renderArchive);
-    if (yearFilter) yearFilter.addEventListener("change", renderArchive);
+     // Restore saved filter values from localStorage
+    const savedCol = localStorage.getItem('archiveCollection');
+    const savedYear = localStorage.getItem('archiveYear');
+    if (savedCol) colFilter.value = savedCol;
+    if (savedYear) yearFilter.value = savedYear;
+
+    // Apply filters on change (re-render via renderArchive, persist in localStorage)
+    function applyFiltersAndRender() {
+        const selectedCol = colFilter.value;
+        const selectedYear = yearFilter.value;
+        localStorage.setItem('archiveCollection', selectedCol);
+        localStorage.setItem('archiveYear', selectedYear);
+        renderArchive();
+    }
+
+    if (colFilter) colFilter.addEventListener("change", applyFiltersAndRender);
+    if (yearFilter) yearFilter.addEventListener("change", applyFiltersAndRender);
 
     // 6. Modal System
     const modalBackdrop = document.getElementById("modal-backdrop");
@@ -424,16 +450,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div>
                     <p class="section-kicker">${doll.collectionTag}</p>
                     <h2 id="modal-title" class="section-title">${doll.name}</h2>
-                    <p class="doll-price" style="margin-bottom:1rem;">${doll.sold ? "Sold — Private Collection" : doll.price}</p>
+                    <p class="doll-price" style="margin-bottom:1rem;">${doll.sold ? t("sold_private_collection", "Sold — Private Collection") : doll.price}</p>
                     <p style="color: var(--text-muted);">${doll.story}</p>
                     <ul class="modal-meta-list">
                         <li><strong>Materials &amp; Size:</strong> ${doll.dimensions}</li>
-                        <li><strong>Edition:</strong> ${doll.sold ? "0 of 1 remaining (Archived)" : "1 of 1 — Unique Work"}</li>
+                        <li><strong>Edition:</strong> ${doll.sold ? t("archived_edition", "0 of 1 remaining (Archived)") : t("unique_work", "1 of 1 — Unique Work")}</li>
                         <li><strong>Certificate:</strong> ${doll.certificate}</li>
                     </ul>
                     ${doll.sold
                         ? `<p class="form-feedback">This unique piece has found its collector and now resides in a private collection.</p>`
-                        : `<button type="button" class="btn btn-primary" id="acquire-doll-btn">Acquire This Work (${doll.price})</button>
+                        : `<button type="button" class="btn btn-primary" id="acquire-doll-btn">${t("acquire_btn", "Acquire This Work")} (${doll.price})</button>
                            <p id="acquire-feedback" class="form-feedback" style="margin-top:0.75rem;"></p>`
                     }
                 </div>
@@ -457,7 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 acquireBtn.disabled = true;
                 acquireBtn.textContent = "Reserved — Private Collection";
                 document.getElementById("acquire-feedback").textContent =
-                    "Thank you! Because each work is 1 of 1, this doll is now marked as Sold in the gallery. Anna will contact you with payment and insured shipping details from France.";
+                    t("acquire_feedback", "Thank you! Because each work is 1 of 1, this doll is now marked as Sold in the gallery. Anna will contact you with payment and insured shipping details from France.");
             });
         }
     }
@@ -491,8 +517,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2 id="modal-title" class="section-title">${col.name}</h2>
             <p style="color:var(--text-muted); max-width:680px; margin-bottom:1.5rem;">${col.story}</p>
             <div class="gold-rule"><span></span></div>
-            <h3 style="margin-bottom:0.5rem;">Characters in This World</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted);">Collections grow over time and remain open for viewing even after works find their homes.</p>
+            <h3 style="margin-bottom:0.5rem;">${t("characters_title", "Characters in This World")}</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">${t("collection_grow_text", "Collections grow over time and remain open for viewing even after works find their homes.")}</p>
             <div class="modal-collection-grid">${cardsHtml}</div>
         `);
 
@@ -614,7 +640,8 @@ document.addEventListener("DOMContentLoaded", () => {
         customForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const name = document.getElementById("client-name").value.trim();
-            customFeedback.textContent = `Thank you, ${name}. Your custom doll request has been received—Anna will reply personally within 48 hours to discuss your story and pricing.`;
+            const customFeedbackText = t("custom_form_sent", "Thank you. Your custom doll request has been received—Anna will reply personally within 48 hours to discuss your story and pricing.");
+            customFeedback.textContent = `Thank you, ${name}. ${customFeedbackText}`;
             customForm.reset();
             if (previewContainer) previewContainer.hidden = true;
         });
@@ -626,7 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (newsletterForm) {
         newsletterForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            newsletterFeedback.textContent = "Welcome to The Collectors' Circle. You will receive 24-hour early access before new collections open.";
+            newsletterFeedback.textContent = t("newsletter_welcome", "Welcome to The Collectors' Circle. You will receive 24-hour early access before new collections open.");
             newsletterForm.reset();
         });
     }
@@ -650,227 +677,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // Set dynamic copyright year
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
-    // Setup work completion notification
-    setupWorkCompletionNotification();
 });
-
-// Automation: notify when work is complete
-function setupWorkCompletionNotification() {
-    const notificationTimeout = setTimeout(() => {
-        const notification = document.createElement('div');
-        notification.style.cssText = `
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--burgundy);
-            color: var(--text-light);
-            padding: 1.5rem 2rem;
-            border-radius: var(--radius-sm);
-            box-shadow: 0 6px 20px rgba(45, 0, 75, 0.15);
-            z-index: 9999;
-            font-family: var(--font-caps);
-            font-size: 0.85rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            animation: slideIn 0.3s ease;
-        `;
-        notification.textContent = 'Work session complete — time to take a break! 🎨';
-        document.body.appendChild(notification);
-
-        // Remove after 5 seconds
-        setTimeout(() => notification.remove(), 5000);
-    }, 1000);
-
-    return notificationTimeout;
-}
-
-// Add CSS animation for the notification
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-    }
-`;
-document.head.appendChild(style);
 
 // ================================================================
-// WORK SESSION AUTOMATION - Idle Detector & Reminder
-// Gently reminds the user to get back to work after periods of
-// inactivity. No git dependencies required.
+// All work-session automation removed for production.
+// Idle detector, reminders, and the slideIn keyframes were deleted.
 // ================================================================
 
-// ----- Configuration -------------------------------------------------
-const IDLE_TIMEOUT_MIN = 10;      // how long no activity --> show reminder (decreased from 55 for practical use)
-const CHECK_INTERVAL_MS = 60_000; // check every minute
 
-// ----- State ---------------------------------------------------------
-let lastActivity = Date.now();
-let reminderTimeout = null;
-let shownReminderTime = null; // debounce: dont show multiple times quickly
-
-// ----- Listen for mouse / keyboard activity -------------------------
-const activityEvents = [
-    "mousemove", "keydown", "keypress", "scroll", "click",
-    "touchmove", "touchstart"
-];
-
-function resetIdleCounter() {
-    lastActivity = Date.now();
-    clearTimeout(reminderTimeout);
-    reminderTimeout = null;
-}
-
-// Reset idle timer on any tracked event
-activityEvents.forEach(ev => window.addEventListener(ev, resetIdleCounter));
-
-// ----- Detect idle --------------------------------------------------
-function idleTimer() {
-    const now = Date.now();
-    const elapsedMin = (now - lastActivity) / 60_000;
-
-    // If enough time has passed since last activity AND since last shown reminder
-    if (elapsedMin >= IDLE_TIMEOUT_MIN) {
-        const timeSinceLastReminder = shownReminderTime
-            ? (now - shownReminderTime) / 60_000
-            : 0;
-
-        // Only show reminder if either:
-        // - Its been >5min since last reminder (prevents spamming), OR
-        // - This is a fresh session start (elapsedMin >= IDLE_TIMEOUT_MIN)
-        if (timeSinceLastReminder >= 5 || shownReminderTime === null) {
-            showReminder("Back to work! \u{1F33B}");
-            shownReminderTime = now;
-        }
-
-        // Schedule next check but avoid re-triggering immediately
-        reminderTimeout = setTimeout(() => { /* continue checking */ }, CHECK_INTERVAL_MS);
-    } else {
-        // Schedule next check
-        reminderTimeout = setTimeout(idleTimer, CHECK_INTERVAL_MS);
-    }
-}
-
-// Start the idle timer
-setTimeout(idleTimer, CHECK_INTERVAL_MS);
-
-// ----- Show the toast/notification ---------------------------------
-function showReminder(message) {
-    // Avoid duplicate toasts
-    if (document.getElementById("work-reminder-toast")) return;
-
-    const toast = document.createElement("div");
-    toast.id = "work-reminder-toast";
-    toast.style.cssText = "
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        background: var(--burgundy);
-        color: var(--text-light);
-        padding: 1.5rem 2rem;
-        border-radius: var(--radius-sm);
-        box-shadow: 0 6px 20px rgba(45,0,75,0.15);
-        z-index: 9999;
-        font-family: var(--font-caps);
-        font-size: 0.85rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        animation: slideIn 0.3s ease;
-        border: 2px solid var(--gold);
-    ";
-
-    toast.textContent = message;
-    document.body.appendChild(toast);
-
-    // Auto-remove after 8s, or on click
-    const cleanup = () => {
-        toast.remove();
-    };
-    setTimeout(cleanup, 8000);
-    toast.addEventListener("click", cleanup);
-
-    // Add keyframes if not already present
-    if (!document.getElementById("slide-in-style")) {
-        const style = document.createElement("style");
-        style.id = "slide-in-style";
-        style.textContent = "
-            @keyframes slideIn {
-                from { transform: translateX(100%); opacity: 0; }
-                to   { transform: translateX(0); opacity: 1; }
-            }
-        ";
-        document.head.appendChild(style);
-    }
-}
-
-// ----- Initial check on load ----------------------------------------
-document.addEventListener("DOMContentLoaded", () => {
-    // Initial check after 30 seconds to let activity events settle
-    setTimeout(() => {
-        // Dont show immediately - let the idle timer handle it
-    }, 30_000);
-});
-
-// ----- Archive filter persistence & no results -----
-function initArchiveFilters() {
-    const colFilter = document.getElementById('archive-collection-filter');
-    const yearFilter = document.getElementById('archive-year-filter');
-    const grid = document.getElementById('archive-grid');
-    const noResults = document.getElementById('archive-no-results');
-
-    // Restore saved filters from localStorage
-    const savedCol = localStorage.getItem('archiveCollection');
-    const savedYear = localStorage.getItem('archiveYear');
-    if (savedCol) colFilter.value = savedCol;
-    if (savedYear) yearFilter.value = savedYear;
-
-    // Apply filters on change
-    function applyFilters() {
-        const selectedCol = colFilter.value;
-        const selectedYear = yearFilter.value;
-        
-        // Save to localStorage
-        localStorage.setItem('archiveCollection', selectedCol);
-        localStorage.setItem('archiveYear', selectedYear);
-
-        // Show/hide doll items based on filters
-        let visibleCount = 0;
-        grid.querySelectorAll('.archive-doll-item').forEach(item => {
-            const itemCol = item.getAttribute('data-collection');
-            const itemYear = item.getAttribute('data-year');
-            
-            const colMatch = selectedCol === 'all' || itemCol === selectedCol;
-            const yearMatch = selectedYear === 'all' || itemYear === selectedYear;
-            
-            if (colMatch && yearMatch) {
-                item.classList.remove('hidden');
-                item.style.display = '';
-                visibleCount++;
-            } else {
-                item.classList.add('hidden');
-                item.style.display = 'none';
-            }
-        });
-
-        // Show/hide no results message
-        if (noResults) {
-            noResults.hidden = visibleCount > 0;
-        }
-    }
-
-    // Add event listeners
-    colFilter.addEventListener('change', applyFilters);
-    yearFilter.addEventListener('change', applyFilters);
-
-    // Initial application
-    applyFilters();
-}
-
-// Initialize when DOM loads
-document.addEventListener('DOMContentLoaded', () => {
-    // ... existing code ...
-    initArchiveFilters();
-});
 
 // ----- Newsletter Popup -----
 // Cookie helpers
@@ -905,7 +719,7 @@ document.getElementById('popup-newsletter').addEventListener('submit', e => {
     e.preventDefault();
     const email = document.getElementById('popup-email').value;
     const feedback = document.getElementById('popup-feedback');
-    feedback.textContent = 'Thank you! You\'ll hear from us soon.';
+    feedback.textContent = t("popup_feedback", "Thank you! You'll hear from us soon.");
     setCookie('newsletter_shown', '1', 30);
     document.getElementById('newsletter-popup').hidden = true;
 });

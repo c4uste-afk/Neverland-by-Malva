@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=3">
 
+    <script>document.documentElement.classList.add('js-enabled');</script>
+
     <meta property="og:title" content="Neverland by Malva — Collectible Art Dolls by Anna Mospan">
     <meta property="og:description" content="Author's collectible art dolls handcrafted in France to preserve stories, memories, and little miracles.">
     <meta property="og:type" content="website">
@@ -59,12 +61,7 @@
          ======================== -->
     <section id="home" class="hero-section">
         <div class="hero-bg-layer"></div>
-        <div class="hero-fra
-        <video class="hero-video" autoplay muted loop playsinline>
-            <source src="/images/hero-composition.mp4" type="video/mp4">
-            <source src="/images/hero-composition.webm" type="video/webm">
-            <img src="/images/hero-composition.jpg" alt="Neverland by Malva hero composition" class="hero-poster">
-        </video>me">
+        <div class="hero-frame">
             <div class="hero-grid">
                 <div class="hero-content reveal">
                     <p class="eyebrow" data-i18n="hero_eyebrow">COLLECTIBLE ART DOLLS</p>
@@ -409,27 +406,27 @@
                     <label for="archive-collection-filter" data-i18n="arch_filter_col">Collection:</label>
                     <select id="archive-collection-filter">
                         <option value="all" data-i18n="arch_all_cols">All Collections</option>
-                        <option value="Ukrainian Heritage">Ukrainian Heritage</option>
-                        <option value="Ballet & Music">Ballet &amp; Music</option>
-                        <option value="Masquerade">Masquerade</option>
-                        <option value="Fairy Tales">Fairy Tales</option>
-                        <option value="Memory Collection">Memory Collection</option>
+                        <option value="Ukrainian Heritage" data-i18n="arch_collection_ukrainian">Ukrainian Heritage</option>
+                        <option value="Ballet & Music" data-i18n="arch_collection_ballet">Ballet &amp; Music</option>
+                        <option value="Masquerade" data-i18n="arch_collection_masquerade">Masquerade</option>
+                        <option value="Fairy Tales" data-i18n="arch_collection_fairy">Fairy Tales</option>
+                        <option value="Memory Collection" data-i18n="arch_collection_memory">Memory Collection</option>
                     </select>
                 </div>
                 <div class="filter-group">
                     <label for="archive-year-filter" data-i18n="arch_filter_year">Year:</label>
                     <select id="archive-year-filter">
                         <option value="all" data-i18n="arch_all_years">All Years</option>
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                        <option value="2024">2024</option>
+                        <option value="2026" data-i18n="arch_year_2026">2026</option>
+                        <option value="2025" data-i18n="arch_year_2025">2025</option>
+                        <option value="2024" data-i18n="arch_year_2024">2024</option>
                     </select>
                 </div>
             </div>
 
             <div class="archive-grid" id="archive-grid">
             <!-- If no dolls match the filters -->
-            <p class="no-results" hidden data-i18n="arch_no_results">No dolls match the selected filters.</p>
+            <p class="no-results" hidden data-i18n="arch_no_results" id="archive-no-results">No dolls match the selected filters.</p>
                 <!-- Populated dynamically by script.js -->
             </div>
         </div>
@@ -462,7 +459,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3>Neverland by Malva</h3>
+                    <h3 data-i18n="footer_title">Neverland by Malva</h3>
                     <p data-i18n="footer_desc">Collectible art dolls handcrafted in France by Anna Mospan. Little figures, timeless stories.</p>
                 </div>
 
@@ -536,16 +533,3 @@
 </div>
 </body>
 </html>
-
-<div id="newsletter-popup" class="popup" hidden aria-modal="true" role="dialog">
-    <div class="popup-content">
-        <button type="button" class="popup-close" aria-label="Close modal">&times;</button>
-        <h3 data-i18n="popup_title" style="display:none;">The Collectors' Circle</h3>
-        <p data-i18n="popup_subscribe" style="margin-bottom:1.5rem; display:block;">Sign up to receive early access to new releases, exclusive content, and artist insights.</p>
-        <form id="popup-newsletter" class="newsletter-form">
-            <input type="email" id="popup-email" required placeholder="your@email.com" aria-label="Email address">
-            <button type="submit" class="btn btn-primary" data-i18n="popup_submit">Join the Circle</button>
-        </form>
-        <p class="form-feedback" id="popup-feedback" role="status" aria-live="polite"></p>
-    </div>
-</div>

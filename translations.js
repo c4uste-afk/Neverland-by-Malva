@@ -90,12 +90,29 @@ const TRANSLATIONS = {
         arch_subtitle: "A history of little masterpieces. Every sold doll remains in our permanent gallery as part of the brand's living story.",
         arch_filter_col: "Collection:",
         arch_all_cols: "All Collections",
+        arch_collection_ballet: "Ballet & Music",
+        arch_collection_fairy: "Fairy Tales",
+        arch_collection_masquerade: "Masquerade",
+        arch_collection_memory: "Memory Collection",
+        arch_collection_ukrainian: "Ukrainian Heritage",
         arch_filter_year: "Year:",
         arch_all_years: "All Years",
+        arch_year_2024: "2024",
+        arch_year_2025: "2025",
+        arch_year_2026: "2026",
 
         circle_kicker: "Private Invitations",
         circle_title: "The Collectors' Circle",
+        popup_title: "The Collectors' Circle",
+        popup_subscribe: "Sign up to receive early access to new releases, exclusive content, and artist insights.",
+        popup_submit: "Join the Circle",
         arch_no_results: "No dolls match the selected filters",
+        sold_private_collection: "Sold · Private Collection",
+        one_of_one: "1 of 1 · Available",
+        newsletter_welcome: "Bienvenue au Cercle des Collectionneurs. Vous recevrez un accès anticipé de 24 heures avant l'ouverture des nouvelles collections.",
+        popup_feedback: "Merci ! Vous entendrez de nos nouvelles prochainement.",
+        characters_title: "Characters in This World",
+        collection_grow_text: "Collections grow over time and remain open for viewing even after works find their homes.",
         circle_desc: "Be the first to discover new collections, exclusive 1-of-1 releases, and stories from the artist's studio. Members receive 24-hour early access before open sale.",
         circle_btn: "Join the Circle",
 
@@ -107,7 +124,11 @@ const TRANSLATIONS = {
         legal_returns: "Returns & Care",
         legal_payment: "Payment Methods",
         legal_privacy: "Confidentiality & Privacy",
-        legal_mentions: "Legal Notice (France)"
+        legal_mentions: "Legal Notice (France)",
+        footer_title: "Neverland by Malva",
+        popup_title: "The Collectors' Circle",
+        popup_subscribe: "Sign up to receive early access to new releases, exclusive content, and artist insights.",
+        popup_submit: "Join the Circle",
     },
 
     fr: {
@@ -205,6 +226,11 @@ const TRANSLATIONS = {
         circle_desc: "Découvrez en avant-première les nouvelles collections, éditions 1/1 et récits de l'atelier. Accès privilégié 24 heures avant l'ouverture publique.",
         circle_btn: "Rejoindre le Cercle",
 
+        sold_private_collection: "Sold · Private Collection",
+        one_of_one: "1 of 1 · Available",
+        characters_title: "Characters in This World",
+        collection_grow_text: "Collections grow over time and remain open for viewing even after works find their homes.",
+
         footer_desc: "Poupées d'art de collection façonnées en France par Anna Mospan. Petites silhouettes, histoires éternelles.",
         footer_explore: "Explorer",
         footer_info: "Informations (France)",
@@ -213,7 +239,11 @@ const TRANSLATIONS = {
         legal_returns: "Retours & Entretien",
         legal_payment: "Moyens de Paiement",
         legal_privacy: "Confidentialité",
-        legal_mentions: "Mentions Légales (France)"
+        legal_mentions: "Mentions Légales (France)",
+        footer_title: "Neverland by Malva",
+        popup_title: "Le Cercle des Collectionneurs",
+        popup_subscribe: "Inscrivez-vous pour recevoir un accès anticipé aux nouvelles sorties, contenu exclusif et insights de l'artiste.",
+        popup_submit: "Rejoindre le Cercle",
     },
 
     ua: {
@@ -243,7 +273,7 @@ const TRANSLATIONS = {
 
         mem_kicker: "Memory Collection · Колекція спогадів",
         mem_title: "Перетворіть спогад на ляльку",
-        mem_lead: "Деякі миті заслуговують залишатися назавжди. Створіть особливу сімейну реліквію, натхненну дитячою фотографією, родинною історією чи важливою подією.",
+        mem_lead: "Деякі миті заслуговують залишатися назавжди. Створіть особливу сімейну реліквію,натхненну дитячою фотографією, родинною історію чи важливою подією.",
         mem_cta: "Замовити індивідуальну ляльку →",
         mem_card1_badge: "Сімейна реліквія",
         mem_card1_title: "Моє дитинство",
@@ -264,7 +294,7 @@ const TRANSLATIONS = {
 
         artist_kicker: "МАЙСТРИНЯ, ЩО СТВОРЮЄ ЛЯЛЬОК",
         artist_watch_btn: "У майстерні",
-        artist_quote: "«Кожна лялька починається з ідеї, спогаду чи образу. Від першого ескізу до останнього стібка мережива — це авторська робота, створена вручну у Франції.»",
+        artist_quote: "«Кожна лялька починається з ідеї, спогаду чи образу. Від першого ескізу до останнього стібка мережіва — це авторська робота, створена вручну у Франції.»",
         artist_bio: "Поєднуючи українське коріння та життя у Франції, Анна поєднує театральну витонченість із глибоко особистими історіями. Ім'я Malva (мальва) — символ ніжності, пам'яті та тихої сили.",
         pillar1_title: "Як народжується лялька",
         pillar1_desc: "Ліплення, ручний розпис, натуральний шовк, льон і вінтажне мереживо.",
@@ -278,7 +308,7 @@ const TRANSLATIONS = {
         ex1_title: "За дитячою фотографією",
         ex1_desc: "Ніжний сувенір, створений за улюбленим сімейним фото.",
         ex2_title: "Портретна лялька",
-        ex2_desc: "Передає характер, поставу та вбрання близької людини.",
+        ex2_desc: "Передає характер, поставу та вбрання cercana людини.",
         ex3_title: "У професійному костюмі",
         ex3_desc: "Персонаж, що вшановує покликання, ремесло чи справу життя.",
         ex4_title: "Сімейна різдвяна прикраса",
@@ -289,7 +319,7 @@ const TRANSLATIONS = {
         ex6_desc: "Авторська пара або тріо для особливої події.",
 
         form_title: "Запит на індивідуальну ляльку",
-        form_note: "За бажанням додайте фотографію. Анна відповідає особисто протягом 48 годин.",
+        form_note: "За бажанням додайте фотографію. Анна відповідає особино під час 48 годин.",
         form_name: "Ваше ім'я",
         form_email: "Електронна пошта",
         form_type: "Напрямок замовлення",
@@ -311,6 +341,14 @@ const TRANSLATIONS = {
         circle_desc: "Дізнавайтеся першими про нові колекції, ексклюзивні релізи 1/1 та історії з майстерні. Підписники отримують ранній доступ за 24 години до відкритого продажу.",
         circle_btn: "Приєднатися",
 
+        newsletter_welcome: "Дізнавайся першими про нові колекції, ексклюзивні релізи 1/1 та інсайти від майстерні. Підписники отримують ранній доступ за 24 години до відкритого продажу.",
+        popup_feedback: "Дякуємо! Щоріше почуємося від вас.",
+
+        sold_private_collection: "Sold · Private Collection",
+        one_of_one: "1 of 1 · Available",
+        characters_title: "Characters in This World",
+        collection_grow_text: "Collections grow over time and remain open for viewing even after works find their homes.",
+
         footer_desc: "Колекційні арт-ляльки ручної роботи від Анни Моспан (Франція). Маленькі фігурки, вічні історії.",
         footer_explore: "Навігація",
         footer_info: "Інформація (Франція)",
@@ -319,7 +357,11 @@ const TRANSLATIONS = {
         legal_returns: "Повернення та догляд",
         legal_payment: "Оплата",
         legal_privacy: "Конфіденційність",
-        legal_mentions: "Юридична інформація (Франція)"
+        legal_mentions: "Юридична інформація (Франція)",
+        footer_title: "Neverland by Malva",
+        popup_title: "Клуб колекціонерів",
+        popup_subscribe: "Отримати ранній доступ до нових випусків, ексклюзивний контент та інсайти від майстерні.",
+        popup_submit: "Приєднатися"
     }
 };
 
