@@ -5,37 +5,37 @@
    ========================================================================== */
 
 :root {
-    /* Palette */
-    --bg-ivory: #FAF6F0;
-    --bg-cream: #F3ECE2;
-    --bg-paper: #FFFDF9;
-    --burgundy: #6E1423;
-    --burgundy-deep: #4E0C17;
-    --burgundy-dark: #28060D;
+    /* Palette — Neverland by Malva client brief */
+    --bg-ivory: #F9F0E8;
+    --bg-cream: #F5E8DC;
+    --bg-paper: #FFFFFF;
+    --burgundy: #8B0000;
+    --burgundy-deep: #2D004B;
+    --burgundy-light: #C71585;
     --burgundy-velvet: #1B0308;
-    --malva: #9A6673;
-    --malva-soft: #EBDCE0;
-    --gold: #C8A252;
-    --gold-light: #E2C785;
-    --gold-line: rgba(200, 162, 82, 0.45);
-    --text-ink: #2B2123;
-    --text-muted: #66585A;
-    --text-light: #F7F1E8;
-    --text-light-muted: rgba(247, 241, 232, 0.78);
-    --status-available: #2E6B47;
-    --status-sold: #8E7B7E;
+    --malva: #A8B6C5;
+    --malva-soft: #ECECE0;
+    --gold: #D4AF37;
+    --gold-light: #E8C565;
+    --gold-line: rgba(212, 175, 55, 0.35);
+    --text-ink: #333333;
+    --text-muted: #555555;
+    --text-light: #F9F0E8;
+    --text-light-muted: rgba(249, 240, 232, 0.78);
+    --status-available: #4CAF50;
+    --status-sold: #999999;
 
     /* Typography */
-    --font-display: 'Cormorant Garamond', Georgia, serif;
-    --font-caps: 'Cinzel', Georgia, serif;
-    --font-body: 'Lora', Georgia, serif;
+    --font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+    --font-caps: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Lora', 'Georgia', 'Times New Roman', serif;
 
     /* Layout & Rhythm */
     --container-max: 1200px;
-    --radius-sm: 2px;
-    --shadow-soft: 0 12px 36px rgba(40, 6, 13, 0.08);
+    --radius-sm: 4px;
+    --shadow-soft: 0 12px 36px rgba(45, 0, 75, 0.08);
     --shadow-theatrical: 0 20px 50px rgba(0, 0, 0, 0.4);
-    --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 *, *::before, *::after {
@@ -54,7 +54,7 @@ body {
     color: var(--text-ink);
     font-family: var(--font-body);
     line-height: 1.7;
-    overflow-x: hidden;
+    overflow-x: hidden !important;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -90,10 +90,12 @@ button {
 
 /* Typography Helpers */
 h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
     font-weight: 500;
     line-height: 1.15;
     color: var(--burgundy-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
 }
 
 .section-kicker {
@@ -206,7 +208,7 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(250, 246, 240, 0.93);
+    background: rgba(249, 240, 232, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--gold-line);
     transition: box-shadow var(--transition);
@@ -231,6 +233,13 @@ h1, h2, h3, h4 {
     align-items: center;
     gap: 0.65rem;
     color: var(--burgundy-deep);
+}
+
+.brand-logo-img {
+    display: block;
+    height: 56px;
+    width: auto;
+    mix-blend-mode: multiply;
 }
 
 .malva-emblem {
@@ -383,7 +392,7 @@ h1, h2, h3, h4 {
     max-width: var(--container-max);
     width: 100%;
     margin: 0 auto;
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
     padding: clamp(2rem, 4vw, 4rem);
     background: rgba(255, 253, 249, 0.65);
     position: relative;
@@ -469,7 +478,7 @@ h1, h2, h3, h4 {
     border: 1px solid var(--gold);
     background: var(--bg-paper);
     padding: 0.45rem;
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
 }
 
 .comp-frame img {
@@ -601,7 +610,7 @@ h1, h2, h3, h4 {
     font-family: var(--font-caps);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
     z-index: 3;
 }
 
@@ -646,7 +655,7 @@ h1, h2, h3, h4 {
 
 .doll-card {
     background: var(--bg-ivory);
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
     padding: 0.9rem;
     transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     cursor: pointer;
@@ -656,7 +665,8 @@ h1, h2, h3, h4 {
 
 .doll-card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
     border-color: var(--gold);
 }
 
@@ -863,9 +873,9 @@ h1, h2, h3, h4 {
 
 .memory-concept-card {
     background: var(--bg-paper);
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
     padding: 2.25rem;
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
     display: flex;
     flex-direction: column;
 }
@@ -917,7 +927,7 @@ h1, h2, h3, h4 {
 .trans-box {
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
 .trans-box img {
@@ -980,7 +990,7 @@ h1, h2, h3, h4 {
     padding: 0.75rem;
     border: 1px solid var(--gold);
     background: var(--bg-ivory);
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
 }
 
 .artist-portrait-frame img {
@@ -1007,7 +1017,7 @@ h1, h2, h3, h4 {
     font-size: 0.74rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
     transition: all var(--transition);
 }
 
@@ -1078,7 +1088,7 @@ h1, h2, h3, h4 {
 .commission-example-card {
     text-align: left;
     background: var(--bg-paper);
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
     padding: 1.75rem;
     transition: all var(--transition);
 }
@@ -1115,7 +1125,7 @@ h1, h2, h3, h4 {
     background: var(--bg-paper);
     border: 1px solid var(--gold);
     padding: clamp(1.75rem, 4vw, 3.25rem);
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
 }
 
 .form-header {
@@ -1366,7 +1376,7 @@ h1, h2, h3, h4 {
     background: var(--bg-paper);
     border: 1px solid var(--gold);
     padding: clamp(2.5rem, 5vw, 4rem);
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
 }
 
 .circle-desc {
@@ -1395,40 +1405,40 @@ h1, h2, h3, h4 {
    9. FOOTER
    ========================================================================== */
 .site-footer {
-    background: var(--burgundy-velvet);
+    background: #2D004B;
     color: var(--text-light);
-    padding: 4.5rem 0 2rem;
-    border-top: 1px solid var(--gold);
+    padding: 5rem 0 2rem;
+    border-top: 2px solid var(--gold);
 }
 
 .footer-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 2.5rem;
+    gap: 3rem;
     padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(200, 162, 82, 0.25);
+    border-bottom: 2px solid var(--gold);
 }
 
 .footer-brand h3 {
     color: var(--gold-light);
-    font-size: 1.8rem;
-    margin-bottom: 0.75rem;
+    font-size: 2rem;
+    margin-bottom: 1rem;
 }
 
 .footer-brand p,
 .footer-col p {
-    color: var(--text-light-muted);
-    font-size: 0.92rem;
-    margin-bottom: 0.5rem;
+    color: rgba(249, 240, 232, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
 }
 
 .footer-col h4 {
-    font-family: var(--font-caps);
-    font-size: 0.78rem;
+    font-family: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+    font-size: 0.8rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--gold-light);
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.25rem;
 }
 
 .footer-col ul {
@@ -1436,13 +1446,13 @@ h1, h2, h3, h4 {
 }
 
 .footer-col li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
 }
 
 .footer-col a,
 .footer-modal-link {
-    color: var(--text-light-muted);
-    font-size: 0.92rem;
+    color: rgba(249, 240, 232, 0.7);
+    font-size: 0.95rem;
     transition: color var(--transition);
     text-align: left;
 }
@@ -1454,20 +1464,39 @@ h1, h2, h3, h4 {
 
 .social-links {
     display: flex;
-    gap: 1.25rem;
-    margin-top: 0.75rem;
+    gap: 1.5rem;
+    margin-top: 2rem;
 }
 
+.social-links a:hover {
+    color: var(--gold-light);
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(249, 240, 232, 0.7);
+    font-size: 1rem;
+    transition: color var(--transform), transform var(--transform), box-shadow var(--transform);
+}
+
+.social-links a.instagram:hover { color: #E1306C; }
+.social-links a.facebook:hover { color: #4267B2; }
+.social-links a.pinterest:hover { color: #BD081C; }
+
 .footer-bottom {
-    padding-top: 1.75rem;
+    padding-top: 2.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.85rem;
-    color: var(--text-light-muted);
-}
-
-/* ==========================================================================
+    font-size: 0.88rem;
+    color: rgba(249, 240, 232, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding-top: 2rem;
+}/* ==========================================================================
    MODALS
    ========================================================================== */
 .modal-backdrop {
@@ -1518,7 +1547,7 @@ h1, h2, h3, h4 {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
 .modal-thumbs {
@@ -1530,7 +1559,7 @@ h1, h2, h3, h4 {
 .modal-thumbs button {
     width: 64px;
     height: 76px;
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
     padding: 2px;
     opacity: 0.7;
 }
@@ -1572,7 +1601,7 @@ h1, h2, h3, h4 {
 }
 
 .modal-mini-card {
-    border: 1px solid var(--gold-line);
+    border: 1px solid rgba(212, 175, 55, 0.3);
     padding: 0.65rem;
     background: var(--bg-ivory);
     cursor: pointer;
@@ -1601,7 +1630,7 @@ h1, h2, h3, h4 {
    RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 980px) {
-    .hero-grid,
+    .hero-grid, .dolls-grid,
     .artist-layout,
     .memory-concepts-grid,
     .modal-doll-layout {
@@ -1610,11 +1639,11 @@ h1, h2, h3, h4 {
 
     .commission-examples-grid,
     .collections-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .footer-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .circle-pill {
@@ -1681,5 +1710,204 @@ h1, h2, h3, h4 {
     .artist-hands-badge {
         right: 0.75rem;
         bottom: 0.75rem;
+    }
+}
+
+/* ========== VISUAL REFINEMENTS ========== */
+
+/* Focus states for accessibility + aesthetic */
+.commission-example-card:focus, .doll-card:focus, .archive-card:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    transition: outline 0.2s;
+}
+
+/* Enhanced card hover with natural transition */
+.doll-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(139, 0, 0, 0.15);
+    border-color: var(--gold);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collection card improved appearance */
+.collection-card {
+    background: linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy-deep) 85%, rgba(45, 0, 75, 0.15) 100%);
+    box-shadow: 0 4px 12px rgba(45, 0, 75, 0.15);
+}
+
+/* Button enhanced hover */
+.btn-primary:hover {
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.25);
+}
+
+/* Hero fixed background */
+.hero-section {
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* ============= MOBILE RESPONSIVE FIXES ============= */
+
+/* Ensure all grids become single column on mobile devices max-width 768px */
+@media (max-width: 768px) {
+    /* Main content grids */
+    .dolls-grid,
+    .collections-grid,
+    .commission-examples-grid,
+    .memory-concepts-grid,
+    .artist-layout,
+    .footer-grid,
+    .artist-pillars,
+    .modal-doll-layout {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Nav and layout adjustments */
+    .main-nav a {
+        font-size: 0.7rem;
+    }
+    
+    /* Social links - stack on mobile */
+    .social-links a {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .social-links a:hover {
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+    }
+
+/* Hero section mobile optimizations */
+.hero-section {
+    padding: 6rem 1rem 3rem;
+}
+
+.hero-frame {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hero-grid {
+    gap: 2rem;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    margin-bottom: 0.5rem;
+}
+
+.hero-tagline {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.gold-rule span {
+    width: 80px;
+}
+
+/* Doll card mobile optimizations */
+.doll-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(139, 0, 0, 0.05);
+}
+
+.doll-card-media {
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.doll-card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.doll-price {
+    font-size: 1.2rem;
+}
+
+/* Collection card mobile optimizations */
+.collection-card {
+    min-height: auto;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.collection-card-bg {
+    opacity: 0.7;
+}
+
+.collection-card-title {
+    font-size: 1.7rem;
+}
+
+/* Memory concept card mobile optimizations */
+.memory-concept-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.concept-badge {
+    margin-bottom: 0.75rem;
+    font-size: 0.65rem;
+}
+
+.memory-concept-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Custom example card mobile optimizations */
+.commission-example-card {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.ex-num {
+    font-size: 0.65rem;
+    margin-bottom: 0.5rem;
+}
+
+.commission-example-card h3 {
+    font-size: 1.3rem;
+}
+
+/* Footer mobile optimizations */
+.footer-grid {
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    order: -1;
+}
+
+/* Focus states for mobile accessibility */
+.commission-example-card:focus, .doll-card:focus, .archive-card:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    transition: outline 0.2s;
+}
+
+/* ============= END MOBILE RESPONSIVE FIXES ============= */
+}
+
+/* Brand logo mobile size */
+@media (max-width: 768px) {
+    .brand-logo-img {
+        height: 44px;
     }
 }

@@ -102,28 +102,28 @@ const COLLECTIONS_DATA = [
         id: "ballet",
         name: "Ballet & Music",
         tag: "Ongoing Series · Theatre & Grace",
-        cover: makePlaceholder("Ballet & Music", "Theatrical World", "#3A0912", "#C8A252", "#FAF6F0"),
+        cover: "images/ballet-music.jpg",
         story: "Inspired by rehearsal rooms, silk ribbons, and timeless classical scores. Each figure captures a fleeting moment of movement frozen in fabric and clay."
     },
     {
         id: "masquerade",
         name: "Masquerade",
         tag: "Ongoing Series · Velvet & Mystery",
-        cover: makePlaceholder("Masquerade", "Velvet & Gold", "#24040A", "#C8A252", "#FAF6F0"),
+        cover: "images/masquerade.jpg",
         story: "A candlelit theatre of gilded masks, deep burgundy brocade, and quiet intrigue—celebrating the poetry of disguise and European carnival traditions."
     },
     {
         id: "ukrainian",
         name: "Ukrainian Heritage",
         tag: "Ongoing Series · Roots & Memory",
-        cover: makePlaceholder("Ukrainian Heritage", "Linen & Malva", "#4A0E19", "#E2C785", "#FAF6F0"),
+        cover: "images/ukrainian-christmas.jpg",
         story: "Honoring Anna's homeland through authentic embroidery motifs, natural flax linen, winter carolers, and the symbolic mallow flower."
     },
     {
         id: "fairytales",
         name: "Fairy Tales",
         tag: "Ongoing Series · Original Fables",
-        cover: makePlaceholder("Fairy Tales", "Timeless Fables", "#2E0B14", "#C8A252", "#FAF6F0"),
+        cover: "images/fairy-tales.jpg",
         story: "Original storybook characters born from winter evenings, folklore, and imagination—each crafted as a one-of-a-kind companion."
     }
 ];
