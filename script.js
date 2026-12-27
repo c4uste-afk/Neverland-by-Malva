@@ -650,9 +650,104 @@ document.addEventListener("DOMContentLoaded", () => {
     // Set dynamic copyright year
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
-    // Setup work completion notification
-    setupWorkCompletionNotification();
-});
+    // Initialize work session automation
+    initWorkSessionAutomation();
+}
+
+// Work Session Automation
+// Tracks coding activity and provides break reminders & work prompts
+function initWorkSessionAutomation() {
+    const AUTO_REMINDER_DELAY = 3 * 60 * 1000; // 3 minutes of "activity" (for demo; adjust as needed)
+    const BREAK_REMINDER_DELAY = 20 * 60 * 1000; // 20 minutes of work
+
+    let lastActivityTime = Date.now();
+    let breakReminderTimeout = null;
+
+    // Track mouse movement and keystrokes as "activity"
+    document.addEventListener('mousemove', () => {
+        lastActivityTime = Date.now();
+    });
+
+    document.addEventListener('keydown', () => {
+        lastActivityTime = Date.now();
+    });
+
+    // Function to show a work/break reminder
+    function showReminder(message, type = 'reminder') {
+        // Remove any existing reminder
+        const existing = document.getElementById('work-reminder');
+        if (existing) existing.remove();
+
+        const reminder = document.createElement('div');
+        reminder.id = 'work-reminder';
+        reminder.style.cssText = `
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--burgundy);
+            color: var(--text-light);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 6px 20px rgba(45, 0, 75, 0.15);
+            z-index: 9999;
+            font-family: var(--font-caps);
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            animation: slideIn 0.3s ease;
+            border: 1px solid var(--gold);
+        `;
+        reminder.textContent = message;
+
+        // Add different styling based on type
+        if (type === 'break') {
+            reminder.style.background = 'var(--malva)';
+            reminder.style.color = 'var(--burgundy-deep)';
+            reminder.style.boxShadow = '0 6px 20px rgba(168, 182, 197, 0.15)';
+        }
+
+        document.body.appendChild(reminder);
+
+        // Auto-remove after 8 seconds
+        setTimeout(() => reminder.remove(), 8000);
+    }
+
+    // Show "get to work" reminder after period of inactivity (or at startup)
+    function checkAndShowReminder() {
+        const timeSinceActivity = Date.now() - lastActivityTime;
+
+        // If just loaded and no recent activity, show a gentle work prompt
+        if (timeSinceActivity > AUTO_REMINDER_DELAY) {
+            showReminder('Time to get to work! 🎨', 'work');
+        }
+
+        // Schedule break reminder after sustained work
+        clearTimeout(breakReminderTimeout);
+        breakReminderTimeout = setTimeout(() => {
+            showReminder('Take a short break — stretch your eyes and hands 🧘‍♀️', 'break');
+        }, BREAK_REMINDER_DELAY - timeSinceActivity);
+    }
+
+    // Initial check
+    checkAndShowReminder();
+
+    // Periodic check every minute
+    setInterval(checkAndShowReminder, 60 * 1000);
+
+    // Add keyframes for animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(style);
+}
 
 // Automation: notify when work is complete
 function setupWorkCompletionNotification() {
