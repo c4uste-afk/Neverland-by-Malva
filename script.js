@@ -871,3 +871,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // ... existing code ...
     initArchiveFilters();
 });
+
+// ----- Newsletter Popup -----
+// Cookie helpers
+function setCookie(name, value, days) {
+    const date = new Date(Date.now() + 86400000 * days).toUTCString();
+    document.cookie = name + '=' + value + '; expires=' + date + '; path=/';
+}
+
+function getCookie(name) {
+    const match = document.cookie.match('(^|; )' + name + '=([^;]*)');
+    return match ? match.trim().split('=')[1] : null;
+}
+
+// Show popup on 40% scroll threshold
+window.addEventListener('scroll', () => {
+    const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    if (scrollPercent >= 40 && !getCookie('newsletter_shown')) {
+        document.getElementById('newsletter-popup').hidden = false;
+    }
+});
+
+// Close popup on overlay click or close button
+document.getElementById('newsletter-popup').addEventListener('click', e => {
+    if (e.target === e.currentTarget || e.target.classList.contains('popup-close')) {
+        document.getElementById('newsletter-popup').hidden = true;
+        setCookie('newsletter_shown', '1', 30);
+    }
+});
+
+// Form submit
+document.getElementById('popup-newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('popup-email').value;
+    const feedback = document.getElementById('popup-feedback');
+    feedback.textContent = 'Thank you! You\'ll hear from us soon.';
+    setCookie('newsletter_shown', '1', 30);
+    document.getElementById('newsletter-popup').hidden = true;
+});
