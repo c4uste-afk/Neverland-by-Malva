@@ -11,7 +11,6 @@
     --bg-paper: #FFFFFF;
     --burgundy: #8B0000;
     --burgundy-deep: #2D004B;
-    --burgundy-dark: #2D004B;
     --burgundy-light: #C71585;
     --burgundy-velvet: #1B0308;
     --malva: #A8B6C5;
@@ -20,7 +19,7 @@
     --gold-light: #E8C565;
     --gold-line: rgba(212, 175, 55, 0.35);
     --text-ink: #333333;
-    --text-muted: #4A4A4A;
+    --text-muted: #555555;
     --text-light: #F9F0E8;
     --text-light-muted: rgba(249, 240, 232, 0.78);
     --status-available: #4CAF50;
@@ -1337,7 +1336,7 @@ h1, h2, h3, h4 {
     color: var(--gold-light);
     border: 1px solid var(--gold);
     font-family: var(--font-caps);
-    font-size: 0.64rem;
+    $font-size: 0.64rem;
     letter-spacing: 0.14em;
     padding: 0.25rem 0.55rem;
 }
@@ -1653,19 +1652,6 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 768px) {
-    /* Main content grids */
-    .dolls-grid,
-    .collections-grid,
-    .commission-examples-grid,
-    .memory-concepts-grid,
-    .artist-layout,
-    .footer-grid,
-    .artist-pillars,
-    .modal-doll-layout {
-        grid-template-columns: 1fr;
-    }
-    
-    /* Nav and layout adjustments */
     .main-nav {
         display: none;
         position: absolute;
@@ -1676,166 +1662,64 @@ h1, h2, h3, h4 {
         border-bottom: 1px solid var(--gold);
         padding: 1.5rem 2rem;
     }
+
     .main-nav.open {
         display: block;
     }
+
     .main-nav ul {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
     }
+
     .mobile-menu-btn {
         display: flex;
     }
-    .main-nav a {
-        font-size: 0.7rem;
-    }
-    
-    /* Social links - stack on mobile */
-    .social-links a {
-        flex: 1;
-        text-align: center;
-    }
-    
-    .social-links a:hover {
-        transform: translateY(0) scale(1);
-        box-shadow: none;
+
+    .collections-grid,
+    .commission-examples-grid,
+    .atelier-form .form-row,
+    .footer-grid,
+    .artist-pillars {
+        grid-template-columns: 1fr;
     }
 
-    /* Hero section mobile optimizations */
-    .hero-section {
-        padding: 6rem 1rem 3rem;
-    }
-
-    .hero-frame {
-        padding: clamp(1.5rem, 4vw, 3rem);
-    }
-
-    .hero-grid {
-        gap: 2rem;
-    }
-
-    .eyebrow {
-        font-size: 0.7rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .hero-title {
-        font-size: clamp(2.5rem, 8vw, 3.5rem);
-        margin-bottom: 0.5rem;
-    }
-
-    .hero-tagline {
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-    }
-
-    .gold-rule span {
-        width: 80px;
-    }
-
-    /* Doll card mobile optimizations */
-    .doll-card {
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 2px 8px rgba(139, 0, 0, 0.05);
-    }
-
-    .doll-card-media {
-        margin-bottom: 1rem;
-        border-radius: 4px;
-    }
-
-    .doll-card-title {
-        font-size: 1.4rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .doll-price {
-        font-size: 1.2rem;
-    }
-
-    /* Collection card mobile optimizations */
-    .collection-card {
-        min-height: auto;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .collection-card-bg {
-        opacity: 0.7;
-    }
-
-    .collection-card-title {
-        font-size: 1.7rem;
-    }
-
-    /* Memory concept card mobile optimizations */
-    .memory-concept-card {
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .memory-concept-card h3 {
-        font-size: 1.6rem;
-        margin-bottom: 0.5rem;
-    }
-
-
-    /* Custom example card mobile optimizations */
-    .commission-example-card {
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-    }
-
-    .ex-num {
-        font-size: 0.65rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .commission-example-card h3 {
-        font-size: 1.3rem;
-    }
-
-    /* Footer mobile optimizations */
-    .footer-grid {
-        gap: 2rem;
-        padding-bottom: 2rem;
-    }
-
-    .footer-bottom {
+    .memory-hero {
         flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-        font-size: 0.85rem;
+        align-items: flex-start;
     }
 
-    .footer-bottom p {
-        order: -1;
+    .newsletter-form {
+        flex-direction: column;
     }
-}
+
+    .comp-inset-top,
+    .comp-inset-bottom {
+        display: none;
+    }
+
+    .atelier-composition {
+        padding: 0;
+    }
+
+    .comp-caption {
+        left: 1rem;
+    }
+
+    .artist-hands-badge {
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
 }
 
 /* ========== VISUAL REFINEMENTS ========== */
 
 /* Focus states for accessibility + aesthetic */
-:focus-visible:not(.btn-primary):not(.btn-outline) {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-    transition: outline 0.2s;
-}
-
 .commission-example-card:focus, .doll-card:focus, .archive-card:focus {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
     transition: outline 0.2s;
-}
-
-/* Nav and nav link focus */
-.main-nav a:focus-visible,
-.lang-btn:focus-visible {
-    outline: 2px solid var(--burgundy);
-    outline-offset: 2px;
 }
 
 /* Enhanced card hover with natural transition */
@@ -1866,6 +1750,57 @@ h1, h2, h3, h4 {
 /* ============= MOBILE RESPONSIVE FIXES ============= */
 
 /* Ensure all grids become single column on mobile devices max-width 768px */
+@media (max-width: 768px) {
+    /* Main content grids */
+    .dolls-grid,
+    .collections-grid,
+    .commission-examples-grid,
+    .memory-concepts-grid,
+    .artist-layout,
+    .footer-grid,
+    .artist-pillars,
+    .modal-doll-layout {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Nav and layout adjustments */
+    .main-nav a {
+        font-size: 0.7rem;
+    }
+    
+    /* Social links - stack on mobile */
+    .social-links a {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .social-links a:hover {
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+    }
+
+/* Hero section mobile optimizations */
+.hero-section {
+    padding: 6rem 1rem 3rem;
+}
+
+.hero-frame {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hero-grid {
+    gap: 2rem;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    margin-bottom: 0.5rem;
+}
 
 .hero-tagline {
     font-size: 1.3rem;
@@ -1967,63 +1902,8 @@ h1, h2, h3, h4 {
 }
 
 /* Brand logo mobile size */
+@media (max-width: 768px) {
     .brand-logo-img {
         height: 44px;
-    }
-}
-
-/* ============ FINAL REFINEMENTS ============= */
-
-/* Reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-    .reveal {
-        transition: opacity 0.1s ease, transform 0.1s ease;
-    }
-    .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
-/* Focus-visible enhancement for all interactive elements */
-:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-}
-
-/* Hover preferences for reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .btn-primary:hover {
-        box-shadow: none;
-    }
-    .doll-card:hover {
-        transform: none;
-        box-shadow: none;
-    }
-}
-
-/* Improve print styles */
-@media print {
-    .site-header,
-    .main-nav,
-    .header-actions,
-    .lang-switch,
-    .circle-pill,
-    .social-links,
-    .footer-bottom {
-        display: none !important;
-    }
-    .main-nav a {
-        color: black !important;
-    }
-    .modal-backdrop {
-        display: none;
     }
 }
