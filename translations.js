@@ -95,6 +95,7 @@ const TRANSLATIONS = {
 
         circle_kicker: "Private Invitations",
         circle_title: "The Collectors' Circle",
+        arch_no_results: "No dolls match the selected filters",
         circle_desc: "Be the first to discover new collections, exclusive 1-of-1 releases, and stories from the artist's studio. Members receive 24-hour early access before open sale.",
         circle_btn: "Join the Circle",
 

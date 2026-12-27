@@ -359,7 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         archiveGrid.innerHTML = filtered.map((item) => `
-            <article class="archive-card" data-archive-id="${item.id}" tabindex="0">
+            <article class="archive-card archive-doll-item" data-archive-id="${item.id}" tabindex="0">
                 <div class="archive-card-media">
                     <img src="${item.image}" alt="${item.name}">
                     <span class="archive-number">${item.archiveNo}</span>
@@ -809,4 +809,65 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
         // Dont show immediately - let the idle timer handle it
     }, 30_000);
+});
+
+// ----- Archive filter persistence & no results -----
+function initArchiveFilters() {
+    const colFilter = document.getElementById('archive-collection-filter');
+    const yearFilter = document.getElementById('archive-year-filter');
+    const grid = document.getElementById('archive-grid');
+    const noResults = document.getElementById('archive-no-results');
+
+    // Restore saved filters from localStorage
+    const savedCol = localStorage.getItem('archiveCollection');
+    const savedYear = localStorage.getItem('archiveYear');
+    if (savedCol) colFilter.value = savedCol;
+    if (savedYear) yearFilter.value = savedYear;
+
+    // Apply filters on change
+    function applyFilters() {
+        const selectedCol = colFilter.value;
+        const selectedYear = yearFilter.value;
+        
+        // Save to localStorage
+        localStorage.setItem('archiveCollection', selectedCol);
+        localStorage.setItem('archiveYear', selectedYear);
+
+        // Show/hide doll items based on filters
+        let visibleCount = 0;
+        grid.querySelectorAll('.archive-doll-item').forEach(item => {
+            const itemCol = item.getAttribute('data-collection');
+            const itemYear = item.getAttribute('data-year');
+            
+            const colMatch = selectedCol === 'all' || itemCol === selectedCol;
+            const yearMatch = selectedYear === 'all' || itemYear === selectedYear;
+            
+            if (colMatch && yearMatch) {
+                item.classList.remove('hidden');
+                item.style.display = '';
+                visibleCount++;
+            } else {
+                item.classList.add('hidden');
+                item.style.display = 'none';
+            }
+        });
+
+        // Show/hide no results message
+        if (noResults) {
+            noResults.hidden = visibleCount > 0;
+        }
+    }
+
+    // Add event listeners
+    colFilter.addEventListener('change', applyFilters);
+    yearFilter.addEventListener('change', applyFilters);
+
+    // Initial application
+    applyFilters();
+}
+
+// Initialize when DOM loads
+document.addEventListener('DOMContentLoaded', () => {
+    // ... existing code ...
+    initArchiveFilters();
 });

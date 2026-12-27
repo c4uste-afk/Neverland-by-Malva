@@ -1960,3 +1960,105 @@ h1, h2, h3, h4 {
         box-shadow: 0 6px 20px rgba(45, 0, 75, 0.15);
     }
 }
+
+/* ============ GLASS-MORPHISM CARD MAKEOVER ============= */
+
+/* Doll card glass effect */
+.doll-card {
+    background: var(--bg-ivory);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: var(--radius-sm);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(139, 0, 0, 0.05);
+    transition: backdrop-filter 0.3s ease, border-color 0.3s ease;
+}
+
+.doll-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.15);
+}
+
+/* Collection card glass effect */
+.collection-card {
+    background: linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy-deep) 85%, rgba(45, 0, 75, 0.15) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(200, 162, 82, 0.45);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.collection-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-4px);
+}
+
+/* Archive card glass effect */
+.archive-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(200, 162, 82, 0.35);
+    transition: all 0.3s ease;
+}
+
+.archive-card:hover {
+    border-color: var(--gold-light);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+}
+
+/* Focus-visible enhancement for all focusable elements */
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: var(--radius-sm);
+}
+
+/* Focus-visible for nav links */
+.main-nav a:focus-visible,
+.lang-btn:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 2px;
+}
+
+/* Hover preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .doll-card:hover,
+    .collection-card:hover,
+    .archive-card:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    .btn-primary:hover {
+        box-shadow: 0 6px 20px rgba(45,0,75,0.15);
+    }
+}
+
+/* ========== Archive Grid Transitions ========== */
+#archive-grid .archive-doll-item {
+    transition: opacity .3s ease, transform .3s ease;
+    will-change: opacity, transform;
+}
+
+#archive-grid .archive-doll-item.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    display: none !important;
+}
+
+/* No results message */
+.no-results {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Reduced motion for archive grid */
+@media (prefers-reduced-motion: reduce) {
+    #archive-grid .archive-doll-item {
+        transition: none;
+    }
+}
