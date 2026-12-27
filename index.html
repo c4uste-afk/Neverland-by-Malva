@@ -517,10 +517,21 @@
     <script src="translations.js?v=3"></script>
     <script>applyTranslations('en');</script>
     <script src="script.js?v=3"></script>
+<div id="newsletter-popup" class="popup" hidden aria-modal="true" role="dialog">
+    <div class="popup-content">
+        <button type="button" class="popup-close" aria-label="Close modal">&times;</button>
+        <h3 data-i18n="popup_title" style="display:none;">The Collectors' Circle</h3>
+        <p data-i18n="popup_subscribe" style="margin-bottom:1.5rem; display:block;">Sign up to receive early access to new releases, exclusive content, and artist insights.</p>
+        <form id="popup-newsletter" class="newsletter-form">
+            <input type="email" id="popup-email" required placeholder="your@email.com" aria-label="Email address">
+            <button type="submit" class="btn btn-primary" data-i18n="popup_submit">Join the Circle</button>
+        </form>
+        <p class="form-feedback" id="popup-feedback" role="status" aria-live="polite"></p>
+    </div>
+</div>
 </body>
 </html>
 
-<!-- Newsletter Popup -->
 <div id="newsletter-popup" class="popup" hidden aria-modal="true" role="dialog">
     <div class="popup-content">
         <button type="button" class="popup-close" aria-label="Close modal">&times;</button>
