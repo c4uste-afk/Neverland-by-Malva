@@ -1,0 +1,1899 @@
+/* ==========================================================================
+   Neverland by Malva — Royal Theatre & Romantic Atelier Design System
+   Light Ivory Base · Burgundy & Malva Accents · Dark Burgundy Theatrical Blocks
+   Thin Gold Rules · Antique Editorial Typography
+   ========================================================================== */
+
+:root {
+    /* Palette — Neverland by Malva client brief */
+    --bg-ivory: #F9F0E8;
+    --bg-cream: #F5E8DC;
+    --bg-paper: #FFFFFF;
+    --burgundy: #8B0000;
+    --burgundy-deep: #2D004B;
+    --burgundy-light: #C71585;
+    --burgundy-velvet: #1B0308;
+    --malva: #A8B6C5;
+    --malva-soft: #ECECE0;
+    --gold: #D4AF37;
+    --gold-light: #E8C565;
+    --gold-line: rgba(212, 175, 55, 0.35);
+    --text-ink: #333333;
+    --text-muted: #555555;
+    --text-light: #F9F0E8;
+    --text-light-muted: rgba(249, 240, 232, 0.78);
+    --status-available: #4CAF50;
+    --status-sold: #999999;
+
+    /* Typography */
+    --font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+    --font-caps: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Lora', 'Georgia', 'Times New Roman', serif;
+
+    /* Layout & Rhythm */
+    --container-max: 1200px;
+    --radius-sm: 4px;
+    --shadow-soft: 0 12px 36px rgba(45, 0, 75, 0.08);
+    --shadow-theatrical: 0 20px 50px rgba(0, 0, 0, 0.4);
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-ivory);
+    color: var(--text-ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section {
+    padding: 6.5rem 0;
+    position: relative;
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--burgundy-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+}
+
+.section-kicker {
+    font-family: var(--font-caps);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--malva);
+    margin-bottom: 0.75rem;
+}
+
+.section-title {
+    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    max-width: 660px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+.gold-text { color: var(--gold-light); }
+.light-text { color: var(--text-light); }
+.light-muted { color: var(--text-light-muted); }
+
+.section-header-center {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--gold-line);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    font-family: var(--font-caps);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--burgundy);
+    color: var(--text-light);
+    border: 1px solid var(--burgundy);
+}
+
+.btn-primary:hover {
+    background-color: var(--burgundy-deep);
+    border-color: var(--gold);
+    color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--burgundy);
+    border: 1px solid var(--gold);
+}
+
+.btn-outline:hover {
+    background-color: var(--burgundy);
+    color: var(--text-light);
+    border-color: var(--burgundy);
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 0.65rem 1.35rem;
+    font-size: 0.72rem;
+}
+
+.text-link-btn {
+    font-family: var(--font-caps);
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 0.25rem;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.text-link-btn:hover {
+    color: var(--gold);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(249, 240, 232, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-line);
+    transition: box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+    box-shadow: 0 6px 24px rgba(40, 6, 13, 0.08);
+}
+
+.header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--burgundy-deep);
+}
+
+.malva-emblem {
+    width: 28px;
+    height: 28px;
+    color: var(--burgundy);
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.brand-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--malva);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.main-nav a {
+    font-family: var(--font-caps);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-ink);
+    position: relative;
+    padding-bottom: 0.2rem;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width var(--transition);
+}
+
+.main-nav a:hover {
+    color: var(--burgundy);
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-caps);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.lang-btn {
+    color: var(--text-muted);
+    padding: 0.2rem 0.35rem;
+    transition: color var(--transition);
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.lang-btn.active {
+    border-bottom: 1px solid var(--gold);
+}
+
+.lang-sep {
+    color: var(--gold);
+    opacity: 0.6;
+}
+
+.circle-pill {
+    font-family: var(--font-caps);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gold);
+    color: var(--burgundy-deep);
+    border-radius: 999px;
+    transition: all var(--transition);
+}
+
+.circle-pill:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--text-light);
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--burgundy-deep);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ==========================================================================
+   1. HERO SECTION (BRAND INTRODUCTION)
+   ========================================================================== */
+.hero-section {
+    min-height: 100vh;
+    padding: 7.5rem 2rem 4rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle at 80% 25%, rgba(154, 102, 115, 0.12), transparent 55%),
+                radial-gradient(circle at 15% 80%, rgba(200, 162, 82, 0.12), transparent 50%),
+                var(--bg-ivory);
+}
+
+.hero-frame {
+    max-width: var(--container-max);
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: clamp(2rem, 4vw, 4rem);
+    background: rgba(255, 253, 249, 0.65);
+    position: relative;
+}
+
+.hero-frame::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(200, 162, 82, 0.22);
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.eyebrow {
+    font-family: var(--font-caps);
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    color: var(--burgundy);
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 500;
+    color: var(--burgundy-deep);
+    margin-bottom: 0.6rem;
+}
+
+.hero-title .italic-accent {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--malva);
+}
+
+.hero-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.55rem;
+    color: var(--burgundy);
+    margin-bottom: 1.5rem;
+}
+
+.gold-rule {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.gold-rule span {
+    display: block;
+    width: 90px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-description {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    max-width: 490px;
+    margin-bottom: 2.25rem;
+}
+
+.hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Hero Atelier Composition */
+.atelier-composition {
+    position: relative;
+    padding: 1.5rem 1.5rem 2.5rem 2rem;
+}
+
+.comp-frame {
+    border: 1px solid var(--gold);
+    background: var(--bg-paper);
+    padding: 0.45rem;
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+}
+
+.comp-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Editorial Placeholder Frames */
+.editorial-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem;
+    position: relative;
+}
+
+.editorial-placeholder svg {
+    width: 68%;
+    max-width: 220px;
+    height: auto;
+    margin-bottom: 0.75rem;
+    opacity: 0.85;
+}
+
+.ep-ivory {
+    background: linear-gradient(145deg, #FBF7F0 0%, #EFE5D8 100%);
+    color: var(--burgundy-deep);
+}
+
+.ep-malva {
+    background: linear-gradient(145deg, #F4E8EC 0%, #E2C8D0 100%);
+    color: var(--burgundy-deep);
+}
+
+.ep-burgundy {
+    background: linear-gradient(145deg, #4E0C17 0%, #28060D 100%);
+    color: var(--gold-light);
+}
+
+.ep-sepia {
+    background: linear-gradient(145deg, #E8DDD0 0%, #CFC0AE 100%);
+    color: #4A382B;
+}
+
+.ep-portrait {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(145deg, #F8F1E7 0%, #EAE0D2 100%);
+    color: var(--burgundy-deep);
+}
+
+.ep-label {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.ep-sub {
+    font-family: var(--font-caps);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.72;
+    margin-top: 0.35rem;
+}
+
+.ep-compact .ep-label {
+    font-size: 1rem;
+}
+
+.comp-main {
+    aspect-ratio: 4 / 5;
+    position: relative;
+}
+
+.comp-caption {
+    position: absolute;
+    bottom: 1rem;
+    left: 10.5rem;
+    right: 1rem;
+    background: rgba(40, 6, 13, 0.88);
+    color: var(--text-light);
+    font-family: var(--font-caps);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    border: 1px solid rgba(200, 162, 82, 0.4);
+}
+
+.comp-inset-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 135px;
+    height: 155px;
+    z-index: 2;
+}
+
+.comp-inset-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 150px;
+    height: 120px;
+    z-index: 2;
+}
+
+.comp-seal {
+    position: absolute;
+    top: 2rem;
+    left: 0.25rem;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--burgundy-deep);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-caps);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+    z-index: 3;
+}
+
+.comp-seal small {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.7rem;
+    text-transform: lowercase;
+}
+
+.hero-scroll-hint {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-caps);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+/* ==========================================================================
+   2. AVAILABLE ART DOLLS
+   ========================================================================== */
+.available-section {
+    background: var(--bg-paper);
+}
+
+.dolls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.25rem;
+}
+
+.doll-card {
+    background: var(--bg-ivory);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 0.9rem;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.doll-card:hover {
+    transform: translateY(-6px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+    border-color: var(--gold);
+}
+
+.doll-card-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--bg-cream);
+}
+
+.doll-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.doll-card:hover .doll-card-media img {
+    transform: scale(1.04);
+}
+
+.doll-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(255, 253, 249, 0.94);
+    color: var(--burgundy-deep);
+    border: 1px solid var(--gold);
+    font-family: var(--font-caps);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    padding: 0.3rem 0.65rem;
+    text-transform: uppercase;
+}
+
+.doll-badge.is-sold {
+    background: rgba(40, 6, 13, 0.9);
+    color: var(--gold-light);
+}
+
+.doll-card-body {
+    padding: 1.35rem 0.4rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.doll-collection-label {
+    font-family: var(--font-caps);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--malva);
+    margin-bottom: 0.35rem;
+}
+
+.doll-card-title {
+    font-size: 1.55rem;
+    color: var(--burgundy-deep);
+    margin-bottom: 0.65rem;
+}
+
+.doll-card-footer {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(200, 162, 82, 0.28);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.doll-price {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--burgundy);
+}
+
+.doll-inspect-hint {
+    font-family: var(--font-caps);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. THEATRICAL DARK BURGUNDY SECTIONS (COLLECTIONS & ARCHIVE)
+   ========================================================================== */
+.theatrical-block {
+    background: radial-gradient(circle at 50% 0%, rgba(110, 20, 35, 0.45), transparent 65%),
+                var(--burgundy-dark);
+    color: var(--text-light);
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.collection-card {
+    position: relative;
+    min-height: 360px;
+    border: 1px solid rgba(200, 162, 82, 0.45);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    cursor: pointer;
+    background: var(--burgundy-velvet);
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.collection-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-4px);
+}
+
+.collection-card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
+    transition: transform 0.8s ease, opacity var(--transition);
+}
+
+.collection-card:hover .collection-card-bg {
+    transform: scale(1.05);
+    opacity: 0.65;
+}
+
+.collection-card-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 2.25rem;
+    background: linear-gradient(to top, rgba(27, 3, 8, 0.96) 20%, rgba(27, 3, 8, 0.55) 70%, transparent);
+}
+
+.collection-card-tag {
+    font-family: var(--font-caps);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.collection-card-title {
+    font-size: 2.1rem;
+    color: var(--text-light);
+    margin-bottom: 0.6rem;
+}
+
+.collection-card-story {
+    font-size: 0.95rem;
+    color: var(--text-light-muted);
+    margin-bottom: 1.2rem;
+    max-width: 460px;
+}
+
+.collection-explore-link {
+    font-family: var(--font-caps);
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 0.2rem;
+}
+
+/* ==========================================================================
+   4. MEMORY COLLECTION
+   ========================================================================== */
+.memory-section {
+    background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-ivory) 100%);
+}
+
+.memory-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--gold-line);
+}
+
+.memory-lead {
+    max-width: 640px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.memory-concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+.memory-concept-card {
+    background: var(--bg-paper);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 2.25rem;
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.concept-badge {
+    align-self: flex-start;
+    font-family: var(--font-caps);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    background: var(--malva-soft);
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.memory-concept-card h3 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.memory-concept-card > p {
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+}
+
+.memory-transformation {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.75rem;
+    padding: 1.15rem;
+    background: var(--bg-ivory);
+    border: 1px solid rgba(200, 162, 82, 0.3);
+}
+
+.trans-label {
+    display: block;
+    font-family: var(--font-caps);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+    text-align: center;
+}
+
+.trans-box {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.trans-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sepia-box img {
+    filter: sepia(0.65) contrast(0.95);
+}
+
+.trans-arrow {
+    font-size: 1.5rem;
+    color: var(--gold);
+}
+
+.memory-details-list {
+    list-style: none;
+    margin-bottom: 1.75rem;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.memory-details-list li {
+    padding-left: 1.25rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+}
+
+.memory-details-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+}
+
+.memory-concept-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* ==========================================================================
+   5. THE ARTIST & HER WORLD
+   ========================================================================== */
+.artist-section {
+    background: var(--bg-paper);
+}
+
+.artist-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.artist-portrait-frame {
+    position: relative;
+    padding: 0.75rem;
+    border: 1px solid var(--gold);
+    background: var(--bg-ivory);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+}
+
+.artist-portrait-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.artist-hands-badge {
+    position: absolute;
+    bottom: 1.75rem;
+    right: -1.25rem;
+}
+
+.play-atelier-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--burgundy-deep);
+    color: var(--text-light);
+    border: 1px solid var(--gold);
+    padding: 0.85rem 1.4rem;
+    font-family: var(--font-caps);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+    transition: all var(--transition);
+}
+
+.play-atelier-btn:hover {
+    background: var(--burgundy);
+    transform: translateY(-2px);
+}
+
+.play-icon {
+    color: var(--gold-light);
+    font-size: 0.8rem;
+}
+
+.artist-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.45rem;
+    line-height: 1.45;
+    color: var(--burgundy);
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--gold);
+    margin: 1.5rem 0;
+}
+
+.artist-bio {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.artist-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--gold-line);
+    border-bottom: 1px solid var(--gold-line);
+}
+
+.pillar h4 {
+    font-family: var(--font-caps);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--burgundy-deep);
+}
+
+.pillar p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. COMMISSION A DOLL (CUSTOM ORDERS)
+   ========================================================================== */
+.custom-section {
+    background: var(--bg-ivory);
+}
+
+.commission-examples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.commission-example-card {
+    text-align: left;
+    background: var(--bg-paper);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 1.75rem;
+    transition: all var(--transition);
+}
+
+.commission-example-card:hover,
+.commission-example-card.selected {
+    border-color: var(--burgundy);
+    background: var(--bg-cream);
+    transform: translateY(-3px);
+}
+
+.ex-num {
+    display: block;
+    font-family: var(--font-caps);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.commission-example-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.45rem;
+}
+
+.commission-example-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.commission-form-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    border: 1px solid var(--gold);
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-header h3 {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.atelier-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.35rem;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-caps);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--burgundy-deep);
+    margin-bottom: 0.45rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(200, 162, 82, 0.55);
+    background: var(--bg-ivory);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-ink);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--burgundy);
+}
+
+.file-upload-box {
+    position: relative;
+    border: 1px dashed var(--gold);
+    background: var(--bg-ivory);
+    padding: 0.8rem 1rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.file-upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.photo-preview-container {
+    margin-top: 0.75rem;
+    position: relative;
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 4px;
+    background: var(--bg-ivory);
+}
+
+.photo-preview-container[hidden] {
+    display: none;
+}
+
+.photo-preview-container img {
+    max-height: 110px;
+    width: auto;
+}
+
+.remove-photo-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-feedback {
+    font-size: 0.92rem;
+    color: var(--status-available);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   7. THE NEVERLAND ARCHIVE (DIGITAL MUSEUM)
+   ========================================================================== */
+.archive-filters {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.filter-group label {
+    font-family: var(--font-caps);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+}
+
+.filter-group select {
+    padding: 0.55rem 1.1rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
+    border: 1px solid var(--gold);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+.filter-group select option {
+    background: var(--burgundy-dark);
+    color: var(--text-light);
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.75rem;
+}
+
+.archive-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(200, 162, 82, 0.35);
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.archive-card:hover {
+    border-color: var(--gold-light);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+}
+
+.archive-card-media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.archive-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.88);
+    transition: transform 0.6s ease;
+}
+
+.archive-card:hover .archive-card-media img {
+    transform: scale(1.04);
+}
+
+.archive-number {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    background: rgba(27, 3, 8, 0.85);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    font-family: var(--font-caps);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    padding: 0.25rem 0.55rem;
+}
+
+.archive-card-meta {
+    font-family: var(--font-caps);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.archive-card h3 {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.archive-status {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-light-muted);
+}
+
+/* ==========================================================================
+   8. COLLECTORS' CIRCLE (NEWSLETTER)
+   ========================================================================== */
+.circle-section {
+    background: var(--bg-cream);
+}
+
+.circle-card {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--bg-paper);
+    border: 1px solid var(--gold);
+    padding: clamp(2.5rem, 5vw, 4rem);
+    box-shadow: 0 6px 20px rgba(45, 0, 75, 0.08);
+}
+
+.circle-desc {
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 520px;
+    margin: 0 auto 1rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--gold);
+    background: var(--bg-ivory);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+.site-footer {
+    background: #2D004B;
+    color: var(--text-light);
+    padding: 5rem 0 2rem;
+    border-top: 2px solid var(--gold);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 2px solid var(--gold);
+}
+
+.footer-brand h3 {
+    color: var(--gold-light);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.footer-brand p,
+.footer-col p {
+    color: rgba(249, 240, 232, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-col h4 {
+    font-family: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 1rem;
+}
+
+.footer-col a,
+.footer-modal-link {
+    color: rgba(249, 240, 232, 0.7);
+    font-size: 0.95rem;
+    transition: color var(--transition);
+    text-align: left;
+}
+
+.footer-col a:hover,
+.footer-modal-link:hover {
+    color: var(--gold-light);
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.social-links a:hover {
+    color: var(--gold-light);
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(249, 240, 232, 0.7);
+    font-size: 1rem;
+    transition: color var(--transform), transform var(--transform), box-shadow var(--transform);
+}
+
+.social-links a.instagram:hover { color: #E1306C; }
+.social-links a.facebook:hover { color: #4267B2; }
+.social-links a.pinterest:hover { color: #BD081C; }
+
+.footer-bottom {
+    padding-top: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    color: rgba(249, 240, 232, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding-top: 2rem;
+}/* ==========================================================================
+   MODALS
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(20, 3, 7, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-dialog {
+    background: var(--bg-paper);
+    border: 1px solid var(--gold);
+    max-width: 920px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    box-shadow: var(--shadow-theatrical);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--burgundy-deep);
+}
+
+.modal-doll-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem;
+    align-items: start;
+}
+
+.modal-doll-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.modal-thumbs {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+}
+
+.modal-thumbs button {
+    width: 64px;
+    height: 76px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 2px;
+    opacity: 0.7;
+}
+
+.modal-thumbs button.active {
+    border-color: var(--burgundy);
+    opacity: 1;
+}
+
+.modal-thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-meta-list {
+    list-style: none;
+    margin: 1.25rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--gold-line);
+    border-bottom: 1px solid var(--gold-line);
+    font-size: 0.92rem;
+}
+
+.modal-meta-list li {
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+}
+
+.modal-meta-list strong {
+    color: var(--burgundy-deep);
+}
+
+.modal-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.modal-mini-card {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 0.65rem;
+    background: var(--bg-ivory);
+    cursor: pointer;
+}
+
+.modal-mini-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin-bottom: 0.6rem;
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 980px) {
+    .hero-grid,
+    .artist-layout,
+    .memory-concepts-grid,
+    .modal-doll-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .commission-examples-grid,
+    .collections-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .circle-pill {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-ivory);
+        border-bottom: 1px solid var(--gold);
+        padding: 1.5rem 2rem;
+    }
+
+    .main-nav.open {
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .collections-grid,
+    .commission-examples-grid,
+    .atelier-form .form-row,
+    .footer-grid,
+    .artist-pillars {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .comp-inset-top,
+    .comp-inset-bottom {
+        display: none;
+    }
+
+    .atelier-composition {
+        padding: 0;
+    }
+
+    .comp-caption {
+        left: 1rem;
+    }
+
+    .artist-hands-badge {
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+}
+
+/* ========== VISUAL REFINEMENTS ========== */
+
+/* Focus states for accessibility + aesthetic */
+.commission-example-card:focus, .doll-card:focus, .archive-card:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    transition: outline 0.2s;
+}
+
+/* Enhanced card hover with natural transition */
+.doll-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(139, 0, 0, 0.15);
+    border-color: var(--gold);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collection card improved appearance */
+.collection-card {
+    background: linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy-deep) 85%, rgba(45, 0, 75, 0.15) 100%);
+    box-shadow: 0 4px 12px rgba(45, 0, 75, 0.15);
+}
+
+/* Button enhanced hover */
+.btn-primary:hover {
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.25);
+}
+
+/* Hero fixed background */
+.hero-section {
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* ============= MOBILE RESPONSIVE FIXES ============= */
+
+/* Ensure all grids become single column on mobile devices max-width 768px */
+@media (max-width: 768px) {
+    /* Main content grids */
+    .dolls-grid,
+    .collections-grid,
+    .commission-examples-grid,
+    .memory-concepts-grid,
+    .artist-layout,
+    .footer-grid,
+    .artist-pillars,
+    .modal-doll-layout {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Nav and layout adjustments */
+    .main-nav a {
+        font-size: 0.7rem;
+    }
+    
+    /* Social links - stack on mobile */
+    .social-links a {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .social-links a:hover {
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+    }
+}
+
+/* Hero section mobile optimizations */
+.hero-section {
+    padding: 6rem 1rem 3rem;
+}
+
+.hero-frame {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hero-grid {
+    gap: 2rem;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    margin-bottom: 0.5rem;
+}
+
+.hero-tagline {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.gold-rule span {
+    width: 80px;
+}
+
+/* Doll card mobile optimizations */
+.doll-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(139, 0, 0, 0.05);
+}
+
+.doll-card-media {
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.doll-card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.doll-price {
+    font-size: 1.2rem;
+}
+
+/* Collection card mobile optimizations */
+.collection-card {
+    min-height: auto;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.collection-card-bg {
+    opacity: 0.7;
+}
+
+.collection-card-title {
+    font-size: 1.7rem;
+}
+
+/* Memory concept card mobile optimizations */
+.memory-concept-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.concept-badge {
+    margin-bottom: 0.75rem;
+    font-size: 0.65rem;
+}
+
+.memory-concept-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Custom example card mobile optimizations */
+.commission-example-card {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.ex-num {
+    font-size: 0.65rem;
+    margin-bottom: 0.5rem;
+}
+
+.commission-example-card h3 {
+    font-size: 1.3rem;
+}
+
+/* Footer mobile optimizations */
+.footer-grid {
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    order: -1;
+}
+
+/* Focus states for mobile accessibility */
+.commission-example-card:focus, .doll-card:focus, .archive-card:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    transition: outline 0.2s;
+}
+
+/* ============= END MOBILE RESPONSIVE FIXES ============= */

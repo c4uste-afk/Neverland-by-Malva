@@ -125,6 +125,13 @@ const COLLECTIONS_DATA = [
         tag: "Ongoing Series · Original Fables",
         cover: "images/fairy-tales.jpg",
         story: "Original storybook characters born from winter evenings, folklore, and imagination—each crafted as a one-of-a-kind companion."
+    },
+    {
+        id: "winter",
+        name: "Winter Stories",
+        tag: "Ongoing Series · Frost & Memory",
+        cover: "images/winter-stories.jpg",
+        story: "A frosty collection of dolls inspired by winter evenings, snow‑dusted mallow flowers, and quiet memories by the fireplace."
     }
 ];
 
@@ -640,4 +647,49 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAvailableDolls();
     renderCollections();
     renderArchive();
+    // Set dynamic copyright year
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    // Setup work completion notification
+    setupWorkCompletionNotification();
 });
+
+// Automation: notify when work is complete
+function setupWorkCompletionNotification() {
+    const notificationTimeout = setTimeout(() => {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--burgundy);
+            color: var(--text-light);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 6px 20px rgba(45, 0, 75, 0.15);
+            z-index: 9999;
+            font-family: var(--font-caps);
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            animation: slideIn 0.3s ease;
+        `;
+        notification.textContent = 'Work session complete — time to take a break! 🎨';
+        document.body.appendChild(notification);
+
+        // Remove after 5 seconds
+        setTimeout(() => notification.remove(), 5000);
+    }, 1000);
+
+    return notificationTimeout;
+}
+
+// Add CSS animation for the notification
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+`;
+document.head.appendChild(style);
