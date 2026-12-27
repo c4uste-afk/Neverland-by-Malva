@@ -2127,3 +2127,39 @@ h1, h2, h3, h4 {
         animation: none;
     }
 }
+
+/* ========== Hero Video ========== */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+.hero-poster {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Show poster on reduced motion or if video fails to play */
+@media (prefers-reduced-motion: reduce) {
+    .hero-video {
+        opacity: 1;
+    }
+    .hero-poster {
+        display: block;
+    }
+}
+
+/* Fallback if no video sources are available */
+.hero-video:not([src]) + .hero-poster {
+    display: block;
+    opacity: 1;
+    z-index: 0;
+}
