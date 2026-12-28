@@ -392,6 +392,12 @@ h1, h2, h3, h4 {
                 radial-gradient(circle at 15% 80%, rgba(200, 162, 82, 0.12), transparent 50%),
                 var(--bg-ivory);
 }
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 60vh;
+        padding: 5rem 1rem 3rem;
+    }
+}
 
 .hero-frame {
     max-width: var(--container-max);

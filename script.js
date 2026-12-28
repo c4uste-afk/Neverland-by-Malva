@@ -334,10 +334,10 @@ document.addEventListener("DOMContentLoaded", () => {
             <article class="collection-card" data-collection-id="${col.id}" tabindex="0">
                 <img class="collection-card-bg" src="${col.cover}" alt="${col.name}">
                 <div class="collection-card-overlay">
-                    <p class="collection-card-tag">${col.tag}</p>
-                    <h3 class="collection-card-title">${col.name}</h3>
-                    <p class="collection-card-story">${col.story}</p>
-                    <span class="collection-explore-link">Explore collection &rarr;</span>
+                    <p class="collection-card-tag" data-i18n="col_tag"></p>
+                    <h3 class="collection-card-title" data-i18n="col_title"></h3>
+                    <p class="collection-card-story" data-i18n="col_story"></p>
+                    <span class="collection-explore-link" data-i18n="col_explore">Explore collection →</span>
                 </div>
             </article>
         `).join("");
