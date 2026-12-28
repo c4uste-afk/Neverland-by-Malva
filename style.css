@@ -86,6 +86,7 @@ button {
 
 .section {
     padding: 6.5rem 0;
+    scroll-margin-top: 96px;
     position: relative;
 }
 
@@ -104,7 +105,7 @@ h1, h2, h3, h4 {
     font-size: 0.78rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--malva);
+    color: var(--burgundy);
     margin-bottom: 0.75rem;
 }
 
@@ -132,11 +133,15 @@ h1, h2, h3, h4 {
 .section-header-row {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 1.5rem;
     margin-bottom: 3rem;
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--gold-line);
+}
+
+.section-header-row .section-title {
+    margin-bottom: 0;
 }
 
 /* Buttons */
@@ -240,7 +245,6 @@ h1, h2, h3, h4 {
     display: block;
     height: 56px;
     width: auto;
-    mix-blend-mode: multiply;
 }
 
 .malva-emblem {
@@ -413,6 +417,12 @@ h1, h2, h3, h4 {
     gap: 3.5rem;
     align-items: center;
 }
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
 
 .eyebrow {
     font-family: var(--font-caps);
@@ -433,6 +443,8 @@ h1, h2, h3, h4 {
     font-style: italic;
     font-weight: 400;
     color: var(--malva);
+    display: inline-block;
+    white-space: nowrap;
 }
 
 .hero-tagline {
@@ -472,7 +484,7 @@ h1, h2, h3, h4 {
 /* Hero Atelier Composition */
 .atelier-composition {
     position: relative;
-    padding: 1.5rem 1.5rem 2.5rem 2rem;
+    padding: 2rem 2rem 2rem 2rem;
 }
 
 .comp-frame {
@@ -563,7 +575,7 @@ h1, h2, h3, h4 {
 .comp-caption {
     position: absolute;
     bottom: 1rem;
-    left: 10.5rem;
+    left: 2rem;
     right: 1rem;
     background: rgba(40, 6, 13, 0.88);
     color: var(--text-light);
@@ -720,7 +732,7 @@ h1, h2, h3, h4 {
     font-size: 0.7rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--malva);
+    color: var(--burgundy);
     margin-bottom: 0.35rem;
 }
 
@@ -767,7 +779,7 @@ h1, h2, h3, h4 {
 
 .collections-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
 }
 
@@ -853,7 +865,7 @@ h1, h2, h3, h4 {
 .memory-hero {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 2rem;
     margin-bottom: 3.5rem;
     padding-bottom: 2rem;
@@ -1003,7 +1015,7 @@ h1, h2, h3, h4 {
 .artist-hands-badge {
     position: absolute;
     bottom: 1.75rem;
-    right: -1.25rem;
+    right: 0.75rem;
 }
 
 .play-atelier-btn {
@@ -1092,6 +1104,8 @@ h1, h2, h3, h4 {
     border: 1px solid rgba(212, 175, 55, 0.3);
     padding: 1.75rem;
     transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
 }
 
 .commission-example-card:hover,
@@ -1481,7 +1495,7 @@ h1, h2, h3, h4 {
     gap: 0.5rem;
     color: rgba(249, 240, 232, 0.7);
     font-size: 1rem;
-    transition: color var(--transform), transform var(--transform), box-shadow var(--transform);
+    transition: color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .social-links a.instagram:hover { color: #E1306C; }
@@ -1489,14 +1503,13 @@ h1, h2, h3, h4 {
 .social-links a.pinterest:hover { color: #BD081C; }
 
 .footer-bottom {
-    padding-top: 2.5rem;
+    padding-top: 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.88rem;
     color: rgba(249, 240, 232, 0.8);
     border-top: 1px solid rgba(212, 175, 55, 0.2);
-    padding-top: 2rem;
 }/* ==========================================================================
    MODALS
    ========================================================================== */
@@ -1617,8 +1630,9 @@ h1, h2, h3, h4 {
 
 /* Scroll Reveal */
 .js-enabled .reveal {
-    opacity: 1;
-    transform: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--transition), transform var(--transition);
 }
 
 .js-enabled .reveal.visible {
@@ -2153,42 +2167,6 @@ h1, h2, h3, h4 {
                 radial-gradient(circle at 20% 80%, rgba(200, 162, 82, 0.12), transparent 55%);
     z-index: 1;
     pointer-events: none;
-}
-
-/* ========== Hero Video ========== */
-.hero-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    opacity: 0.6;
-}
-
-.hero-poster {
-    display: none;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Show poster on reduced motion or if video fails to play */
-@media (prefers-reduced-motion: reduce) {
-    .hero-video {
-        opacity: 1;
-    }
-    .hero-poster {
-        display: block;
-    }
-}
-
-/* Fallback if no video sources are available */
-.hero-video:not([src]) + .hero-poster {
-    display: block;
-    opacity: 1;
-    z-index: 0;
 }
 
 /* ========== Image Hover Effects ========== */
